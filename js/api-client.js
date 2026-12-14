@@ -8,9 +8,9 @@
 
 (function () {
   const DEFAULT_LOCAL_API =
-    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-      ? "http://localhost:4000"
-      : "";
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://localhost:4000"
+    : "https://interactup-nova.onrender.com";
 
   const STORAGE_API_KEY = "interactup_api_base";
   const STORAGE_TOKEN_KEY = "interactup_auth_token";
