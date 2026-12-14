@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Core Committee | InteractUp</title>
+  <meta name="description" content="Explore the verified National Core Committee Tenure 2026–2027 roster, 7-privilege Benefits Charter, and volunteer application workflow.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="committee">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">National Core Committee</span>
+    </nav>
+    <span class="tag tag-yellow">Tenure 2026–2027 Verified Roster</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">LEADERSHIP &amp; GOVERNANCE</span>
+        <h1 class="page-title">NATIONAL CORE <span class="accent">COMMITTEE.</span></h1>
+        <p class="lead-copy">
+          Recognizing dedicated student and alumni leadership steering InteractUp across operational tenures. Meet the people united by a shared purpose of empowering individuals, nurturing talent, and creating opportunities for growth.
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#benefits-charter">Benefits of Committee Member ↓</a>
+          <button type="button" class="btn" id="btn-open-volunteer">Volunteer for NGO &amp; Apply ↗</button>
+          <a class="btn" href="portal.html">Member Portal Sign-In ↗</a>
+        </div>
+
+        <div class="filter-bar" id="tenure-tabs" style="margin-top:30px;"></div>
+        <div class="grid-3 reveal" id="committee-grid"></div>
+      </div>
+    </section>
+
+    <!-- Benefits Charter -->
+    <section class="section section-alt" id="benefits-charter">
+      <div class="container">
+        <span class="eyebrow">EXECUTIVE &amp; VOLUNTEER PRIVILEGE CHARTER</span>
+        <h2 class="section-title">BENEFITS OF NATIONAL CORE <span class="accent">COMMITTEE MEMBER.</span></h2>
+        <p class="lead-copy">If you are a member of the National Core Committee volunteering for the NGO, you receive the following structured institutional benefits:</p>
+
+        <div class="grid-3 reveal" id="benefits-grid" style="margin-top:24px;"></div>
+
+        <div class="panel" style="margin-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h3 style="margin:0 0 6px;">Want to Volunteer for the NGO &amp; Join the Core Committee?</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px;">Connect with our leadership desk on WhatsApp (+91 83838 48516) to inquire about open spaces and Round 1 of selection.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-open-volunteer-2">Proceed to Volunteer Inquiry ↗</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Volunteer Confirmation Modal -->
+  <div class="modal-backdrop" id="modal-volunteer" role="dialog" aria-modal="true" aria-labelledby="vol-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">VOLUNTEER INQUIRY</span>
+          <h2 id="vol-title" style="margin:4px 0 0;font-size:1.25rem;">Confirm Volunteering Inquiry</h2>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-vol" aria-label="Close modal">✕</button>
+      </div>
+      <p style="font-size:14px;color:var(--muted);margin:0 0 14px;">
+        Proceed to WhatsApp (<strong style="color:var(--white);">+91 83838 48516</strong>) to apply for volunteering with the NGO and joining the National Core Committee.
+      </p>
+      <div class="notice">
+        <strong>Pre-filled WhatsApp Message:</strong><br>
+        "I want to volunteer for the NGO, please let me know if there is any space and also let me know Round 1 of selection process."
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" id="btn-cancel-vol">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-confirm-vol">Yes, Proceed to WhatsApp ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DATA = window.INTERACTUP_DATA;
+      const esc = window.interactupEscape;
+      let activeTenure = DATA.committeeTenures[0];
+
+      const tabs = document.getElementById("tenure-tabs");
+      const grid = document.getElementById("committee-grid");
+
+      function renderTabs() {
+        tabs.innerHTML = DATA.committeeTenures
+          .map((t) => `<button type="button" class="filter-pill ${t === activeTenure ? "active" : ""}" data-tenure="${esc(t)}">${esc(t)}</button>`)
+          .join("");
+        tabs.querySelectorAll("button").forEach((b) =>
+          b.addEventListener("click", () => {
+            activeTenure = b.dataset.tenure;
+            renderTabs();
+            renderMembers();
+          })
+        );
+      }
+
+      function renderMembers() {
+        const list = DATA.committeeMembers.filter((m) => m.tenure === activeTenure);
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><strong>${esc(activeTenure)}</strong><p style="margin:8px 0 0;">Historical tenure rosters are managed inside the official InteractUp database and are not fabricated in static files. Sign in via the Member Portal when connected to the backend to view live records.</p></div>`;
+          return;
+        }
+        grid.innerHTML = list
+          .map((m) => `
+            <article class="card">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <img src="../${esc(m.image)}" alt="${esc(m.name)} — ${esc(m.role)}" loading="lazy" style="width:68px;height:68px;border-radius:12px;object-fit:cover;border:1px solid var(--yellow-border);background:var(--graphite-deep);">
+                <div>
+                  <span class="card-kicker">${esc(m.role)}</span>
+                  <h3 style="margin:4px 0 2px;">${esc(m.name)}</h3>
+                  <span style="font-size:11.5px;color:var(--muted-dim);">${esc(m.tenure)}</span>
+                </div>
+              </div>
+              <p style="margin-top:6px;">${esc(m.trait)}</p>
+            </article>
+          `)
+          .join("");
+      }
+
+      document.getElementById("benefits-grid").innerHTML = DATA.committeeBenefits
+        .map((b, i) => `
+          <article class="card ${i === 4 || i === 5 ? "card-featured" : ""}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:1.4rem;">${b.icon}</span>
+              <span class="tag tag-yellow">${esc(b.pill)}</span>
+            </div>
+            <h3>${esc(b.title)}</h3>
+            <p>${esc(b.desc)}</p>
+            <small style="margin-top:auto;color:var(--muted-dim);">${esc(b.foot)}</small>
+          </article>
+        `)
+        .join("");
+
+      const volModal = document.getElementById("modal-volunteer");
+      const openVol = () => volModal.classList.add("open");
+      const closeVol = () => volModal.classList.remove("open");
+      document.getElementById("btn-open-volunteer").addEventListener("click", openVol);
+      document.getElementById("btn-open-volunteer-2").addEventListener("click", openVol);
+      document.getElementById("btn-close-vol").addEventListener("click", closeVol);
+      document.getElementById("btn-cancel-vol").addEventListener("click", closeVol);
+      volModal.addEventListener("click", (e) => { if (e.target === volModal) closeVol(); });
+      document.getElementById("btn-confirm-vol").addEventListener("click", () => {
+        const msg = "I want to volunteer for the NGO, please let me know if there is any space and also let me know Round 1 of selection process.";
+        closeVol();
+        window.open(`https://wa.me/${DATA.contact.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+
+      renderTabs();
+      renderMembers();
+    });
+  </script>
+</body>
+</html>

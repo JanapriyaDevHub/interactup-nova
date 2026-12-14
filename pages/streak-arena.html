@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Streak System &amp; LinkedIn Portfolio Builder | InteractUp</title>
+  <meta name="description" content="Explore InteractUp's rank-preserving Certificate Streak System (Bronze 2 to Gold 1), verify certificate IDs via backend API, and draft LinkedIn posts.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="streak-arena">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">Certificate Streak &amp; LinkedIn Portfolio Builder</span>
+    </nav>
+    <span class="tag tag-yellow">Bronze 2 → Gold 1 Progression</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">CERTIFICATE STREAK SYSTEM</span>
+        <h1 class="page-title">EVERY WIN BUILDS <span class="accent">YOUR MOMENTUM.</span></h1>
+        <p class="lead-copy">
+          Win soft-skill competitions, fluency debates, and active showcases to climb the Streak Ladder and earn verified achievement certificates.
+        </p>
+
+        <div class="grid-3 reveal" style="margin-top:24px;">
+          <article class="card"><span class="card-kicker">RULE 01</span><h3>Rank Preserved on Loss</h3><p>Losing does NOT reset your rank! Your achieved ladder level is preserved and your streak pauses.</p></article>
+          <article class="card"><span class="card-kicker">RULE 02</span><h3>Reclaim &amp; Resume</h3><p>Winning your next match defends and reclaims your rank so you continue climbing from where you paused.</p></article>
+          <article class="card"><span class="card-kicker">RULE 03</span><h3>Database Verification ID</h3><p>Official certificates carry a verification ID validated exclusively against the authenticated InteractUp database.</p></article>
+        </div>
+
+        <!-- Streak Rules Simulator -->
+        <div class="panel reveal" style="margin-top:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="../assets/images/badge.png" alt="InteractUp Gold Badge" style="width:46px;height:46px;object-fit:contain;border-radius:8px;">
+              <div>
+                <span class="card-kicker">INTERACTIVE RULES SIMULATOR</span>
+                <h2 style="margin:2px 0 0;font-size:1.3rem;">Certificate Streak Ladder</h2>
+              </div>
+            </div>
+            <span class="tag">Frontend Simulator (Non-Persistent)</span>
+          </div>
+
+          <div class="stat-grid" style="margin-top:18px;">
+            <div class="stat-card"><strong id="sim-level">Newcomer</strong><span>Current Level</span></div>
+            <div class="stat-card"><strong id="sim-streak">0</strong><span>Win Streak</span></div>
+            <div class="stat-card"><strong id="sim-status">Active</strong><span>Streak State</span></div>
+            <div class="stat-card"><strong id="sim-tier">0 / 6</strong><span>Ladder Tier</span></div>
+          </div>
+
+          <div class="grid-3" id="ladder-grid" style="margin-top:18px;"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-win">Win Match</button>
+            <button type="button" class="btn" id="btn-lose">Lose Match (Pause)</button>
+            <button type="button" class="btn" id="btn-reset">Reset Simulator</button>
+          </div>
+          <div class="result-box" id="sim-feed" aria-live="polite">Simulation feed: Win or lose matches to preview the rank-preserving streak rules.</div>
+        </div>
+
+        <!-- Genuine Certificate Verification Lookup -->
+        <div class="panel reveal" style="margin-top:26px;">
+          <span class="eyebrow">CERTIFICATE VERIFICATION</span>
+          <h2 style="margin:6px 0 8px;font-size:1.3rem;">Verify an Official Certificate ID</h2>
+          <p class="lead-copy" style="font-size:13.5px;">Enter an InteractUp Verification ID to query the connected verification API. When no backend database is connected, no fabricated certificate results are generated.</p>
+          <form id="verify-cert-form" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;" novalidate>
+            <input type="text" id="cert-id-input" placeholder="e.g. IU-2026-BRONZE-001" required style="flex:1;min-width:240px;padding:11px 14px;background:var(--graphite-deep);border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--white);">
+            <button type="submit" class="btn btn-primary">Verify ID</button>
+          </form>
+          <div id="verify-cert-result" class="notice hidden" style="margin-top:14px;" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Viral LinkedIn Portfolio Builder -->
+    <section class="section section-alt" id="linkedin-builder">
+      <div class="container">
+        <span class="eyebrow">PERSONAL BRANDING TOOL</span>
+        <h2 class="section-title">VIRAL LINKEDIN <span class="accent">PORTFOLIO BUILDER.</span></h2>
+        <p class="lead-copy">Convert your upskilling milestones, speaking breakthroughs, and casing wins into ready-to-share LinkedIn posts.</p>
+
+        <div class="grid-2 reveal" style="margin-top:24px;align-items:start;">
+          <div class="panel">
+            <div class="field">
+              <label for="li-milestone">Select Your Accomplishment</label>
+              <select id="li-milestone">
+                <option value="fluency">Completed weekly Fluency Debate Session</option>
+                <option value="streak">Unlocked verified Streak Rewards Certificate</option>
+                <option value="casing">Solved a corporate case study casing challenge</option>
+                <option value="wellness">Shared a wellness milestone in Connect Circle</option>
+                <option value="startup">Pitched a co-created startup idea at Hub</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="li-win">Describe Your Win in 1–2 Sentences *</label>
+              <textarea id="li-win" placeholder="e.g. I finally conquered my stage fear and spoke for 2 minutes straight without hesitating!">I finally conquered my stage fear and spoke for 2 minutes straight without hesitating!</textarea>
+              <span class="field-error" id="li-err"></span>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-generate-post">Generate LinkedIn Post</button>
+          </div>
+
+          <div class="panel">
+            <span class="card-kicker">LINKEDIN POST PREVIEW</span>
+            <pre id="li-preview" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--font-body);font-size:13.5px;line-height:1.7;color:var(--muted);background:var(--graphite-deep);padding:18px;border-radius:var(--radius-sm);border:1px solid var(--line);min-height:210px;margin:12px 0;">Click "Generate LinkedIn Post" to format your personal branding post...</pre>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn btn-sm" id="btn-copy-post">Copy Post Content</button>
+              <a class="btn btn-sm" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
+              <span id="li-char-count" style="font-size:12px;color:var(--muted-dim);align-self:center;">0 / 3,000 chars</span>
+              <span id="li-copy-status" style="font-size:12px;color:var(--success);align-self:center;" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const esc = window.interactupEscape;
+
+      /* Streak Simulator */
+      const levels = [
+        { name: "Bronze 2", badge: "Bronze Medal Level 2" },
+        { name: "Bronze 1", badge: "Bronze Medal Level 1" },
+        { name: "Silver 2", badge: "Silver Medal Level 2" },
+        { name: "Silver 1", badge: "Silver Medal Level 1" },
+        { name: "Gold 2", badge: "Gold Medal Level 2" },
+        { name: "Gold 1", badge: "Gold Medal Level 1 (Max)" }
+      ];
+      let levelIdx = -1, streak = 0, needsReclaim = false;
+
+      function renderLadder(msg) {
+        document.getElementById("sim-level").textContent = levelIdx >= 0 ? levels[levelIdx].name : "Newcomer";
+        document.getElementById("sim-streak").textContent = String(streak);
+        document.getElementById("sim-status").textContent = needsReclaim ? "Paused (Reclaim Ready)" : "Active";
+        document.getElementById("sim-tier").textContent = `${Math.max(0, levelIdx + 1)} / 6`;
+        document.getElementById("ladder-grid").innerHTML = levels
+          .map((l, idx) => `
+            <div class="card ${idx === levelIdx ? "card-featured" : ""}" style="padding:16px;min-height:auto;">
+              <span class="card-kicker">TIER 0${idx + 1}</span>
+              <h3 style="margin:4px 0;">${esc(l.name)}</h3>
+              <p style="font-size:12px;">${esc(l.badge)}</p>
+            </div>
+          `)
+          .join("");
+        if (msg) document.getElementById("sim-feed").innerHTML = msg;
+      }
+
+      document.getElementById("btn-win").addEventListener("click", () => {
+        if (needsReclaim) {
+          needsReclaim = false;
+          streak = 1;
+          renderLadder(`<strong>RECLAIMED:</strong> Defended rank <strong>${levels[levelIdx].name}</strong>! Streak resumed at 1.`);
+        } else {
+          streak++;
+          if (levelIdx < levels.length - 1) levelIdx++;
+          renderLadder(`<strong>WIN:</strong> Advanced to <strong>${levels[levelIdx].name}</strong>. Win streak: ${streak}.`);
+        }
+      });
+      document.getElementById("btn-lose").addEventListener("click", () => {
+        streak = 0;
+        if (levelIdx >= 0) {
+          needsReclaim = true;
+          renderLadder(`<strong>PAUSED:</strong> Streak paused after a loss, but your rank <strong>${levels[levelIdx].name}</strong> is preserved. Win next match to reclaim!`);
+        } else {
+          renderLadder("<strong>LOSS:</strong> Level remains at Newcomer. Every practice builds readiness!");
+        }
+      });
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        levelIdx = -1; streak = 0; needsReclaim = false;
+        renderLadder("Simulation feed: Simulator reset.");
+      });
+      renderLadder();
+
+      /* Certificate Verification */
+      document.getElementById("verify-cert-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = document.getElementById("cert-id-input").value.trim();
+        const box = document.getElementById("verify-cert-result");
+        box.className = "notice";
+        box.classList.remove("hidden");
+        if (!id) {
+          box.classList.add("notice-error");
+          box.textContent = "Please enter a verification ID.";
+          return;
+        }
+        box.textContent = "Checking verification database...";
+        try {
+          const data = await window.interactupApi.request(`/api/certificates/verify/${encodeURIComponent(id)}`);
+          box.classList.add("notice-success");
+          box.innerHTML = `<strong>Verified Official Certificate:</strong> ${esc(data.certificate.title)} awarded to <strong>${esc(data.certificate.recipientName)}</strong> (${esc(data.certificate.tier)} · Issued ${esc(data.certificate.issuedAt)}).`;
+        } catch (err) {
+          box.classList.add("notice-warning");
+          box.textContent = err.code === "NO_BACKEND" || err.code === "BACKEND_UNREACHABLE"
+            ? "Certificate database verification requires the InteractUp backend API service (not available on static-only hosting). No fabricated verification data is shown."
+            : err.message;
+        }
+      });
+
+      /* LinkedIn Portfolio Builder */
+      const templates = {
+        fluency: (w) => `🚀 UNLOCKED: Impromptu Speaking Milestone at InteractUp!\n\nI used to feel stage anxiety when handed a microphone. Today, I made a breakthrough:\n\n👉 "${w}"\n\nWeekly small-group fluency coaching batches with Mrs. Shweta Shukla (capped at 4 peers per batch) are transforming my speaking confidence. Best of all, the community is 100% free and supportive across every academic stream.\n\nConsistent upskilling starts here. 📈\n\n#InteractUp #PublicSpeaking #StageFear #Confidence`,
+        streak: (w) => `🎖️ SECURED: Streak Rewards Ladder Milestone!\n\nConsistency beats talent. Today I hit a milestone on the InteractUp Certificate Streak system:\n\n👉 "${w}"\n\nWhat makes it motivating? Losing pauses your streak without wiping out your hard-earned rank, encouraging steady practice.\n\n#SoftSkills #CareerGrowth #Discipline #InteractUp`,
+        casing: (w) => `📊 CASE STUDY CHALLENGE: Solved!\n\nToday, I collaborated in an inclusive team of builders inside the InteractUp ecosystem:\n\n👉 "${w}"\n\nNo transactional networking—just mutual upskilling, operations casework, and interdisciplinary problem-solving.\n\n#Casing #Leadership #Collaboration #InteractUp`,
+        wellness: (w) => `🤍 STRANGERS BECOME FAMILY: Connect Circle Milestone\n\nWe talk constantly about CVs and career growth, yet genuine support is the foundation. Today inside Connect Circle:\n\n👉 "${w}"\n\nCurated groups of 10–12 peers sharing milestones and navigating challenges in a judgment-free circle.\n\n#MentalWellness #SupportCircles #StudentLife #InteractUp`,
+        startup: (w) => `💡 PITCH INITIATED: Startup Launchpad Check-In\n\nWe tested, iterated, and pitched our early-stage startup concept inside the InteractUp Start-Up Group:\n\n👉 "${w}"\n\nFrom MVP testing to co-founder matchmaking, turning theories into real execution.\n\n#Startup #Entrepreneurship #Builders #InteractUp`
+      };
+      let generatedPost = "";
+      document.getElementById("btn-generate-post").addEventListener("click", () => {
+        const type = document.getElementById("li-milestone").value;
+        const win = document.getElementById("li-win").value.trim();
+        if (!win) {
+          document.getElementById("li-err").textContent = "Please describe your accomplishment first.";
+          return;
+        }
+        document.getElementById("li-err").textContent = "";
+        generatedPost = templates[type](win);
+        const pre = document.getElementById("li-preview");
+        pre.textContent = generatedPost;
+        pre.style.color = "var(--white)";
+        document.getElementById("li-char-count").textContent = `${generatedPost.length} / 3,000 chars`;
+        window.interactupAudio.playChime([440, 659]);
+      });
+      document.getElementById("btn-copy-post").addEventListener("click", async () => {
+        const st = document.getElementById("li-copy-status");
+        if (!generatedPost) {
+          st.textContent = "Generate a post first.";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(generatedPost);
+          st.textContent = "Copied to clipboard!";
+          window.interactupAudio.playSuccess();
+        } catch (_) {
+          st.textContent = "Clipboard access unavailable; select and copy manually.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

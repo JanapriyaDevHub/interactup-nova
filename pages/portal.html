@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Portal, Skill Tracker &amp; Admin Console | InteractUp</title>
+  <meta name="description" content="Authenticated InteractUp Member Dashboard, Skill Progress Tracker, Digital Achievement Portfolio, Committee Leaderboard, Accountability Records, and Admin Console.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="portal">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">Member Portal, Skill Tracker &amp; Admin Console</span>
+    </nav>
+    <span class="tag tag-new">Secure Backend Auth + Skill Tracker + Digital Portfolio</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">AUTHENTICATED WORKSPACE &amp; MEMBER PORTAL</span>
+        <h1 class="page-title">MEMBER PORTAL &amp; <span class="accent">ADMIN CONSOLE.</span></h1>
+        <p class="lead-copy">
+          Access your Personalized Member Dashboard, Skill Progress Tracker, Digital Achievement Portfolio, Appreciation Leaderboard, Claimable Tasks, Confidential Peer Reviews, Private Accountability Records, and (for authorized admins) the Tenure &amp; Member Management Console.
+        </p>
+
+        <!-- Backend Connection Status -->
+        <div class="panel reveal" style="margin-top:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <span class="card-kicker">BACKEND INFRASTRUCTURE STATUS</span>
+              <h2 id="backend-status-title" style="margin:4px 0 0;font-size:1.15rem;">Checking backend connection...</h2>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-toggle-api-config">Configure Backend URL</button>
+          </div>
+          <p id="backend-status-desc" style="margin:10px 0 0;font-size:13.5px;color:var(--muted);"></p>
+
+          <form id="api-config-form" class="hidden" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <input type="url" id="api-base-input" placeholder="e.g. http://localhost:4000 or https://api.interactup.in" style="flex:1;min-width:250px;padding:10px 13px;background:var(--graphite-deep);border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--white);">
+            <button type="submit" class="btn btn-primary btn-sm">Save &amp; Test Connection</button>
+            <button type="button" class="btn btn-sm" id="btn-clear-api">Clear</button>
+          </form>
+        </div>
+
+        <!-- Public Shared Portfolio View (Shown when ?portfolio=<memberId> is in URL) -->
+        <div id="public-portfolio-view" class="panel hidden" style="margin-top:24px;border-color:var(--yellow-border);" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <span class="tag tag-yellow">PUBLIC DIGITAL ACHIEVEMENT PORTFOLIO</span>
+              <h2 id="pub-pf-owner" style="margin:8px 0 2px;font-size:1.45rem;">Loading portfolio...</h2>
+              <p id="pub-pf-meta" style="margin:0;font-size:13px;color:var(--muted);"></p>
+            </div>
+            <a class="btn btn-sm" href="portal.html">Back to Member Portal ↗</a>
+          </div>
+          <div id="pub-pf-items" style="display:grid;gap:12px;margin-top:18px;"></div>
+        </div>
+
+        <!-- Auth Section (Shown when not signed in) -->
+        <div id="auth-section" class="grid-2 reveal" style="margin-top:24px;">
+          <div class="panel">
+            <span class="card-kicker">MEMBER / ADMIN SIGN IN</span>
+            <h2 style="margin:6px 0 12px;font-size:1.3rem;">Sign In to Portal</h2>
+            <form id="login-form" novalidate>
+              <div class="field">
+                <label for="login-email">Email Address *</label>
+                <input id="login-email" type="email" required autocomplete="email" placeholder="member@interactup.in">
+              </div>
+              <div class="field">
+                <label for="login-password">Password *</label>
+                <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+              </div>
+              <button type="submit" class="btn btn-primary">Sign In Securely</button>
+              <div id="login-feedback" class="notice hidden" style="margin-top:14px;" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <span class="card-kicker">NEW COMMUNITY ACCOUNT</span>
+            <h2 style="margin:6px 0 12px;font-size:1.3rem;">Create Member Account</h2>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Registers a standard member account on the connected backend (passwords are salted &amp; hashed with scrypt on the server).</p>
+            <form id="register-form" novalidate>
+              <div class="field">
+                <label for="reg-name">Full Name *</label>
+                <input id="reg-name" type="text" required placeholder="Your full name">
+              </div>
+              <div class="field">
+                <label for="reg-email">Email Address *</label>
+                <input id="reg-email" type="email" required placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="reg-password">Password (min 8 characters) *</label>
+                <input id="reg-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Create a strong password">
+              </div>
+              <button type="submit" class="btn">Register Account</button>
+              <div id="reg-feedback" class="notice hidden" style="margin-top:14px;" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Authenticated Member Workspace -->
+        <div id="member-workspace" class="hidden" style="margin-top:26px;">
+          <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-color:var(--yellow-border);">
+            <div>
+              <span class="tag tag-yellow" id="ws-role-badge">MEMBER</span>
+              <h2 id="ws-user-name" style="margin:8px 0 2px;font-size:1.5rem;">Welcome</h2>
+              <p id="ws-user-meta" style="margin:0;font-size:13px;color:var(--muted);"></p>
+            </div>
+            <div class="btn-row" style="margin:0;">
+              <button type="button" class="btn btn-sm" id="btn-refresh-dashboard">Refresh Data</button>
+              <button type="button" class="btn btn-sm" id="btn-logout">Log Out</button>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="portal-tabs">
+            <button type="button" class="filter-pill active" data-tab="tab-dashboard">Dashboard</button>
+            <button type="button" class="filter-pill" data-tab="tab-tracker">Skill Progress Tracker</button>
+            <button type="button" class="filter-pill" data-tab="tab-portfolio">Digital Portfolio</button>
+            <button type="button" class="filter-pill" data-tab="tab-leaderboard">Leaderboard &amp; Tasks</button>
+            <button type="button" class="filter-pill" data-tab="tab-reviews">Peer Reviews &amp; Accountability</button>
+            <button type="button" class="filter-pill hidden" data-tab="tab-admin" id="btn-tab-admin">Admin Console</button>
+          </div>
+
+          <!-- TAB: Personalized Member Dashboard -->
+          <div id="tab-dashboard" class="portal-tab-pane">
+            <div class="stat-grid" id="ws-stats"></div>
+            <div class="grid-2" style="margin-top:20px;">
+              <div class="card">
+                <span class="card-kicker">JOINED INITIATIVES &amp; UPCOMING ACTIVITIES</span>
+                <h3>Active Community Pathways</h3>
+                <div id="ws-initiatives"></div>
+                <form id="ws-join-init-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+                  <select id="ws-init-select" aria-label="Select initiative to track" style="flex:1;min-width:190px;padding:8px 10px;background:var(--graphite-deep);border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--white);font-size:13px;"></select>
+                  <button type="submit" class="btn btn-sm btn-primary">Add to My Pathways</button>
+                </form>
+                <div id="ws-init-feedback" class="notice hidden" style="margin-top:10px;" aria-live="polite"></div>
+              </div>
+              <div class="card">
+                <span class="card-kicker">APPLICATION STATUS &amp; HISTORY</span>
+                <h3>Submitted Project &amp; Program Applications</h3>
+                <div id="ws-applications"></div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:18px;">
+              <span class="card-kicker">VERIFIED CERTIFICATES &amp; PARTICIPATION</span>
+              <h3>Earned Credentials</h3>
+              <div id="ws-certificates"></div>
+            </div>
+          </div>
+
+          <!-- TAB: Learning & Skill Progress Tracker -->
+          <div id="tab-tracker" class="portal-tab-pane hidden">
+            <div class="grid-2">
+              <div class="panel">
+                <span class="tag tag-new">NEW FEATURE · SELF-REPORTED PRACTICE</span>
+                <h3 style="margin:8px 0 12px;">Log a Learning Milestone or Practice</h3>
+                <form id="tracker-form">
+                  <div class="field">
+                    <label for="tr-cat">Skill Area</label>
+                    <select id="tr-cat">
+                      <option>Public Speaking Practice</option>
+                      <option>Communication Improvement</option>
+                      <option>Leadership Activity</option>
+                      <option>Project Participation</option>
+                      <option>Completed Challenge</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="tr-title">Milestone Description *</label>
+                    <input id="tr-title" type="text" required placeholder="e.g. Delivered 2-min Turncoat speech without notes">
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Save Milestone</button>
+                  <div id="tr-feedback" class="notice hidden" style="margin-top:12px;" aria-live="polite"></div>
+                </form>
+              </div>
+              <div class="panel">
+                <span class="card-kicker">VERIFIED VS SELF-REPORTED PROGRESS</span>
+                <h3 style="margin:6px 0 12px;">Progress Timeline</h3>
+                <div id="ws-progress-list" style="display:grid;gap:10px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: Digital Achievement Portfolio -->
+          <div id="tab-portfolio" class="portal-tab-pane hidden">
+            <div class="grid-2">
+              <div class="panel">
+                <span class="tag tag-new">NEW FEATURE · PRIVACY-CONTROLLED PORTFOLIO</span>
+                <h3 style="margin:8px 0 12px;">Add Achievement to Portfolio</h3>
+                <form id="portfolio-form">
+                  <div class="field">
+                    <label for="pf-kind">Category</label>
+                    <select id="pf-kind">
+                      <option>Certificate</option>
+                      <option>Live Project</option>
+                      <option>Leadership Contribution</option>
+                      <option>Speaking Achievement</option>
+                      <option>Participation Record</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="pf-title">Achievement Title *</label>
+                    <input id="pf-title" type="text" required placeholder="e.g. Mystery Audit Cohort — Delhi NCR">
+                  </div>
+                  <div class="field">
+                    <label for="pf-summary">Summary *</label>
+                    <textarea id="pf-summary" required placeholder="Describe your verified contribution or outcome..."></textarea>
+                  </div>
+                  <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:14px;">
+                    <input type="checkbox" id="pf-public"> Make this item visible on my shareable public portfolio
+                  </label>
+                  <button type="submit" class="btn btn-primary btn-sm">Add Portfolio Item</button>
+                  <div id="pf-feedback" class="notice hidden" style="margin-top:12px;" aria-live="polite"></div>
+                </form>
+              </div>
+              <div class="panel">
+                <span class="card-kicker">YOUR DIGITAL ACHIEVEMENT PORTFOLIO</span>
+                <h3 style="margin:6px 0 8px;">Manage Privacy &amp; Shareable View</h3>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;">
+                  <p id="pf-share-url" style="font-size:12px;color:var(--yellow);margin:0;word-break:break-all;flex:1;"></p>
+                  <button type="button" class="btn btn-sm" id="btn-copy-pf-link">Copy Share Link</button>
+                </div>
+                <div id="ws-portfolio-list" style="display:grid;gap:10px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: Appreciation Leaderboard & Tasks -->
+          <div id="tab-leaderboard" class="portal-tab-pane hidden">
+            <div class="grid-2">
+              <div class="panel">
+                <span class="card-kicker">APPRECIATION LEADERBOARD</span>
+                <h3 style="margin:6px 0 12px;">Team Recognition Standings</h3>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>Rank</th><th>Member</th><th>Tenure</th><th>Points</th></tr></thead>
+                    <tbody id="ws-leaderboard-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel">
+                <span class="card-kicker">CLAIMABLE APPRECIATION TASKS</span>
+                <h3 style="margin:6px 0 12px;">Open Tasks &amp; Citations</h3>
+                <div id="ws-tasks-list" style="display:grid;gap:10px;"></div>
+                <div id="lb-feedback" class="notice hidden" style="margin-top:12px;" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: Confidential Peer Reviews & Private Accountability -->
+          <div id="tab-reviews" class="portal-tab-pane hidden">
+            <div class="grid-2">
+              <div class="panel">
+                <span class="card-kicker">CONFIDENTIAL PEER APPRECIATION</span>
+                <h3 style="margin:6px 0 8px;">Submit Peer Review</h3>
+                <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">Confidential peer reviews are visible only to authorized administrators.</p>
+                <form id="peer-review-form">
+                  <div class="field"><label for="pr-target">Target Member *</label><input id="pr-target" type="text" required placeholder="Teammate name"></div>
+                  <div class="field"><label for="pr-project">Project / Initiative *</label><input id="pr-project" type="text" required placeholder="e.g. Debate Showcase"></div>
+                  <div class="field"><label for="pr-stars">Rating (1–5)</label><select id="pr-stars"><option value="5">5 / 5</option><option value="4">4 / 5</option><option value="3">3 / 5</option><option value="2">2 / 5</option><option value="1">1 / 5</option></select></div>
+                  <div class="field"><label for="pr-notes">Feedback *</label><textarea id="pr-notes" required></textarea></div>
+                  <button type="submit" class="btn btn-primary btn-sm">Submit Confidential Review</button>
+                  <div id="pr-feedback" class="notice hidden" style="margin-top:12px;"></div>
+                </form>
+              </div>
+              <div class="panel">
+                <span class="card-kicker">CONFIDENTIAL ACCOUNTABILITY RECORD</span>
+                <h3 style="margin:6px 0 8px;">Your Private Standing &amp; Demerits</h3>
+                <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">Strictly private to your authenticated session and authorized administrators.</p>
+                <div id="ws-demerits-list" style="display:grid;gap:10px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: Admin Console (RBAC Protected) -->
+          <div id="tab-admin" class="portal-tab-pane hidden">
+            <div class="grid-2">
+              <div class="panel">
+                <span class="card-kicker">ADMIN MEMBER &amp; TENURE MANAGEMENT</span>
+                <h3 style="margin:6px 0 12px;">Add Committee / Team Member</h3>
+                <form id="admin-add-member-form">
+                  <div class="field"><label for="am-name">Name *</label><input id="am-name" required></div>
+                  <div class="field"><label for="am-email">Email *</label><input id="am-email" type="email" required></div>
+                  <div class="field"><label for="am-password">Initial Password (hashed on server) *</label><input id="am-password" type="password" minlength="8" required></div>
+                  <div class="field"><label for="am-role-title">Committee Role Title *</label><input id="am-role-title" placeholder="e.g. Core Member" required></div>
+                  <div class="field"><label for="am-tenure">Tenure *</label><input id="am-tenure" value="Tenure 2026 - 2027" required></div>
+                  <button type="submit" class="btn btn-primary btn-sm">Create Member Account</button>
+                  <div id="am-feedback" class="notice hidden" style="margin-top:12px;"></div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <span class="card-kicker">ADMIN RECOGNITION &amp; OVERSIGHT</span>
+                <h3 style="margin:6px 0 12px;">Award Appreciation Points</h3>
+                <form id="admin-award-form">
+                  <div class="field"><label for="aw-email">Member Email *</label><input id="aw-email" type="email" required placeholder="member@interactup.in"></div>
+                  <div class="field"><label for="aw-pts">Points *</label><input id="aw-pts" type="number" min="1" value="25" required></div>
+                  <div class="field"><label for="aw-reason">Citation Reason *</label><textarea id="aw-reason" required></textarea></div>
+                  <button type="submit" class="btn btn-primary btn-sm">Award Points</button>
+                  <div id="aw-feedback" class="notice hidden" style="margin-top:12px;"></div>
+                </form>
+                <hr style="border:0;border-top:1px solid var(--line);margin:20px 0;">
+                <span class="card-kicker">SUBMITTED CONFIDENTIAL REVIEWS (ADMIN VIEW)</span>
+                <div id="admin-reviews-list" style="display:grid;gap:8px;margin-top:10px;"></div>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:20px;">
+              <div class="panel">
+                <span class="card-kicker">CERTIFICATE ISSUANCE</span>
+                <h3 style="margin:6px 0 12px;">Issue Verified Official Certificate</h3>
+                <form id="admin-cert-form">
+                  <div class="field"><label for="ac-email">Recipient Member Email *</label><input id="ac-email" type="email" required placeholder="member@interactup.in"></div>
+                  <div class="field"><label for="ac-title">Certificate Title *</label><input id="ac-title" required placeholder="e.g. Weekend Debate Winner"></div>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label for="ac-tier">Streak / Award Tier</label>
+                      <select id="ac-tier">
+                        <option>Bronze 2</option>
+                        <option>Bronze 1</option>
+                        <option>Silver 2</option>
+                        <option>Silver 1</option>
+                        <option>Gold 2</option>
+                        <option>Gold 1</option>
+                        <option>Tenure Completion</option>
+                      </select>
+                    </div>
+                    <div class="field"><label for="ac-id">Custom ID (optional)</label><input id="ac-id" placeholder="Auto-generated if blank"></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Issue Certificate</button>
+                  <div id="ac-feedback" class="notice hidden" style="margin-top:12px;" aria-live="polite"></div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <span class="card-kicker">ACCOUNTABILITY &amp; GOVERNANCE</span>
+                <h3 style="margin:6px 0 12px;">Record Private Accountability Demerit</h3>
+                <form id="admin-demerit-form">
+                  <div class="field"><label for="ad-email">Member Email *</label><input id="ad-email" type="email" required placeholder="member@interactup.in"></div>
+                  <div class="field"><label for="ad-pts">Demerit Points *</label><input id="ad-pts" type="number" min="1" value="2" required></div>
+                  <div class="field"><label for="ad-reason">Reason (strictly private) *</label><textarea id="ad-reason" required placeholder="Missed daily tracker update without prior notice..."></textarea></div>
+                  <button type="submit" class="btn btn-sm">Record Demerit</button>
+                  <div id="ad-feedback" class="notice hidden" style="margin-top:12px;" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:20px;">
+              <div class="panel">
+                <span class="card-kicker">PROJECT COLLABORATION APPLICATIONS</span>
+                <h3 style="margin:6px 0 12px;">Review &amp; Update Application Status</h3>
+                <div id="admin-applications-list" style="display:grid;gap:10px;"></div>
+              </div>
+              <div class="panel">
+                <span class="card-kicker">SKILL PROGRESS VERIFICATION</span>
+                <h3 style="margin:6px 0 12px;">Verify Member Milestones</h3>
+                <div id="admin-progress-list" style="display:grid;gap:10px;"></div>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-top:20px;">
+              <span class="card-kicker">REGISTERED MEMBERS DIRECTORY</span>
+              <h3 style="margin:6px 0 12px;">Active Accounts &amp; Roles</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Name</th><th>Email</th><th>Role Title</th><th>Tenure</th><th>Points</th></tr></thead>
+                  <tbody id="admin-members-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Browser Self-Practice Tracker (Always available offline/static, clearly separated) -->
+        <section class="panel reveal" style="margin-top:28px;" id="local-practice-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <span class="tag">LOCAL BROWSER SELF-PRACTICE · UNVERIFIED</span>
+              <h2 style="margin:8px 0 4px;font-size:1.25rem;">Speaker Booth Self-Practice Log</h2>
+              <p style="margin:0;font-size:13px;color:var(--muted);">Sessions saved from the 30-Second Speaker Booth are stored locally in your browser as unverified self-practice (separate from official verified achievements).</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-clear-local-practice">Clear Local Log</button>
+          </div>
+          <div id="local-practice-list" style="display:grid;gap:10px;margin-top:16px;"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DATA = window.INTERACTUP_DATA || {};
+      const api = window.interactupApi;
+      const esc = window.interactupEscape;
+
+      const statusTitle = document.getElementById("backend-status-title");
+      const statusDesc = document.getElementById("backend-status-desc");
+      const apiForm = document.getElementById("api-config-form");
+      const apiInput = document.getElementById("api-base-input");
+      const authSec = document.getElementById("auth-section");
+      const wsSec = document.getElementById("member-workspace");
+      const pubPfView = document.getElementById("public-portfolio-view");
+      const initSelect = document.getElementById("ws-init-select");
+
+      if (initSelect && Array.isArray(DATA.initiatives)) {
+        initSelect.innerHTML = DATA.initiatives
+          .map((i) => `<option value="${esc(i.name)}">${esc(i.name)}</option>`)
+          .join("");
+      }
+
+      apiInput.value = api.getApiBase();
+      document.getElementById("btn-toggle-api-config").addEventListener("click", () => apiForm.classList.toggle("hidden"));
+
+      function showNotice(el, type, msg) {
+        if (!el) return;
+        el.className = `notice ${type ? "notice-" + type : ""}`.trim();
+        el.classList.remove("hidden");
+        el.textContent = msg;
+      }
+
+      async function checkBackend() {
+        const base = api.getApiBase();
+        if (!base) {
+          statusTitle.textContent = "Static Hosting Mode (No Backend API Configured)";
+          statusDesc.innerHTML = "This site is running in static mode (compatible with GitHub Pages). Authentication, database persistence, official certificates, and private accountability records require running the included <code>backend/</code> Node.js server or deploying an API service (e.g., Render / Railway + PostgreSQL).";
+          return false;
+        }
+        try {
+          const health = await api.request("/api/health");
+          statusTitle.innerHTML = `<span style="color:var(--success);">● Connected</span> to InteractUp Backend API`;
+          statusDesc.textContent = `Endpoint: ${base} · Storage: ${health.storage || "Persistent JSON/DB"} · Password hashing: scrypt`;
+          return true;
+        } catch (err) {
+          statusTitle.innerHTML = `<span style="color:var(--warning);">● Backend Unreachable</span> (${esc(base)})`;
+          statusDesc.textContent = `${err.message} Start the backend server with "node backend/server.js" or configure a live API URL.`;
+          return false;
+        }
+      }
+
+      async function renderPublicPortfolio(memberId) {
+        if (!memberId) return;
+        pubPfView.classList.remove("hidden");
+        authSec.classList.add("hidden");
+        wsSec.classList.add("hidden");
+        const listEl = document.getElementById("pub-pf-items");
+        try {
+          const res = await api.request(`/api/portfolio/public/${encodeURIComponent(memberId)}`);
+          const owner = res.member || {};
+          document.getElementById("pub-pf-owner").textContent = owner.name || "InteractUp Member";
+          document.getElementById("pub-pf-meta").textContent = `${owner.roleTitle || "Community Member"} · ${owner.tenure || "Current"}`;
+          listEl.innerHTML = (res.items || []).length
+            ? res.items.map((it) => `
+              <article class="card">
+                <span class="card-kicker">${esc(it.kind)}</span>
+                <h3 style="margin:4px 0;">${esc(it.title)}</h3>
+                <p>${esc(it.summary)}</p>
+              </article>
+            `).join("")
+            : `<div class="empty-state">This member has not published any public portfolio items yet.</div>`;
+        } catch (err) {
+          document.getElementById("pub-pf-owner").textContent = "Public Portfolio Unavailable";
+          document.getElementById("pub-pf-meta").textContent = "";
+          listEl.innerHTML = `<div class="notice notice-warning">${esc(err.message)}</div>`;
+        }
+      }
+
+      apiForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        api.setApiBase(apiInput.value);
+        const ok = await checkBackend();
+        const pfParam = new URLSearchParams(window.location.search).get("portfolio");
+        if (pfParam) renderPublicPortfolio(pfParam);
+        else if (ok && api.getToken()) loadWorkspace();
+      });
+      document.getElementById("btn-clear-api").addEventListener("click", async () => {
+        api.setApiBase("");
+        apiInput.value = "";
+        await checkBackend();
+      });
+
+      /* Tabs */
+      document.querySelectorAll("#portal-tabs .filter-pill").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#portal-tabs .filter-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".portal-tab-pane").forEach((p) => p.classList.add("hidden"));
+          document.getElementById(btn.dataset.tab).classList.remove("hidden");
+        })
+      );
+
+      let currentShareUrl = "";
+
+      async function loadWorkspace() {
+        if (new URLSearchParams(window.location.search).get("portfolio")) return;
+        if (!api.getToken()) {
+          authSec.classList.remove("hidden");
+          wsSec.classList.add("hidden");
+          if (window.interactupSyncHeaderPortal) window.interactupSyncHeaderPortal(false);
+          return;
+        }
+        try {
+          const data = await api.request("/api/member/dashboard");
+          authSec.classList.add("hidden");
+          wsSec.classList.remove("hidden");
+          if (window.interactupSyncHeaderPortal) window.interactupSyncHeaderPortal(true);
+          const u = data.user;
+          document.getElementById("ws-role-badge").textContent = u.role === "admin" ? "AUTHORIZED ADMIN" : "VERIFIED MEMBER";
+          document.getElementById("ws-user-name").textContent = u.name;
+          document.getElementById("ws-user-meta").textContent = `${u.email} · ${u.roleTitle || "Community Member"} · ${u.tenure || "Current"}`;
+          document.getElementById("btn-tab-admin").classList.toggle("hidden", u.role !== "admin");
+
+          document.getElementById("ws-stats").innerHTML = `
+            <div class="stat-card"><strong>${u.appreciationPoints || 0}</strong><span>Appreciation Points</span></div>
+            <div class="stat-card"><strong>${(data.certificates || []).length}</strong><span>Verified Certificates</span></div>
+            <div class="stat-card"><strong>${(data.applications || []).length}</strong><span>Project Applications</span></div>
+            <div class="stat-card"><strong>${(data.progress || []).length}</strong><span>Tracked Milestones</span></div>
+          `;
+
+          document.getElementById("ws-initiatives").innerHTML = (u.joinedInitiatives && u.joinedInitiatives.length)
+            ? `<div class="tag-row" style="margin-top:8px;">${u.joinedInitiatives.map((i) => `
+                <span class="tag tag-yellow" style="gap:6px;">
+                  ${esc(i)}
+                  <button type="button" class="btn-leave-init" data-name="${esc(i)}" aria-label="Remove ${esc(i)}" style="background:none;border:0;color:inherit;cursor:pointer;padding:0 2px;font-weight:700;">×</button>
+                </span>
+              `).join("")}</div>`
+            : `<p>No joined initiatives recorded yet. Add one below or explore <a href="initiatives.html" style="color:var(--yellow);">13+ Initiatives</a>.</p>`;
+
+          document.querySelectorAll(".btn-leave-init").forEach((b) =>
+            b.addEventListener("click", async () => {
+              try {
+                await api.request("/api/member/initiatives", { method: "POST", body: { name: b.dataset.name, joined: false } });
+                loadWorkspace();
+              } catch (err) {
+                showNotice(document.getElementById("ws-init-feedback"), "error", err.message);
+              }
+            })
+          );
+
+          document.getElementById("ws-applications").innerHTML = (data.applications || []).length
+            ? data.applications.map((a) => `<div style="padding:10px;border:1px solid var(--line);border-radius:6px;margin-top:8px;"><strong>${esc(a.track)}</strong><div style="font-size:12px;color:var(--muted);">City: ${esc(a.city)} · Status: <span style="color:var(--yellow);">${esc(a.status)}</span></div></div>`).join("")
+            : `<p>No project applications submitted yet. Visit the <a href="startup-launch.html#live-projects-board" style="color:var(--yellow);">Project Collaboration Board</a>.</p>`;
+
+          document.getElementById("ws-certificates").innerHTML = (data.certificates || []).length
+            ? data.certificates.map((c) => `<div style="padding:10px;border:1px solid var(--line);border-radius:6px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><div><strong>${esc(c.title)}</strong> (${esc(c.tier)}) — Verification ID: <code>${esc(c.id)}</code></div><a class="btn btn-sm" href="streak-arena.html">Verify ↗</a></div>`).join("")
+            : `<p>No verified certificates issued on this account yet.</p>`;
+
+          /* Progress */
+          document.getElementById("ws-progress-list").innerHTML = (data.progress || []).length
+            ? data.progress.map((p) => `
+              <div style="padding:12px;border:1px solid var(--line);border-radius:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div><span class="tag ${p.verified ? "tag-green" : "tag-yellow"}">${p.verified ? "Verified Official" : "Self-Reported"}</span> <strong style="margin-left:6px;">${esc(p.category)}</strong></div>
+                  ${p.verified ? "" : `<button type="button" class="btn btn-sm btn-del-prog" data-id="${esc(p.id)}">Remove</button>`}
+                </div>
+                <p style="margin:6px 0 0;font-size:13px;color:var(--muted);">${esc(p.title)} · ${esc(p.createdAt.slice(0, 10))}</p>
+              </div>
+            `).join("")
+            : `<div class="empty-state">No tracked progress entries yet.</div>`;
+
+          document.querySelectorAll(".btn-del-prog").forEach((b) =>
+            b.addEventListener("click", async () => {
+              try {
+                await api.request(`/api/member/progress/${encodeURIComponent(b.dataset.id)}`, { method: "DELETE" });
+                loadWorkspace();
+              } catch (err) {
+                showNotice(document.getElementById("tr-feedback"), "error", err.message);
+              }
+            })
+          );
+
+          /* Portfolio */
+          const shareUrlObj = new URL(window.location.href);
+          shareUrlObj.search = `?portfolio=${encodeURIComponent(u.id)}`;
+          shareUrlObj.hash = "";
+          currentShareUrl = shareUrlObj.toString();
+          document.getElementById("pf-share-url").textContent = `Shareable Link: ${currentShareUrl}`;
+          document.getElementById("ws-portfolio-list").innerHTML = (data.portfolio || []).length
+            ? data.portfolio.map((it) => `
+              <div style="padding:12px;border:1px solid var(--line);border-radius:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong>${esc(it.title)}</strong>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-toggle-pf" data-id="${esc(it.id)}" data-pub="${it.isPublic}">${it.isPublic ? "Public (Make Private)" : "Private (Publish)"}</button>
+                    <button type="button" class="btn btn-sm btn-del-pf" data-id="${esc(it.id)}">Delete</button>
+                  </div>
+                </div>
+                <p style="margin:6px 0 0;font-size:13px;color:var(--muted);">${esc(it.kind)} — ${esc(it.summary)}</p>
+              </div>
+            `).join("")
+            : `<div class="empty-state">Your achievement portfolio is empty. Add your first item on the left.</div>`;
+
+          document.querySelectorAll(".btn-toggle-pf").forEach((b) =>
+            b.addEventListener("click", async () => {
+              try {
+                await api.request(`/api/member/portfolio/${encodeURIComponent(b.dataset.id)}`, {
+                  method: "PATCH",
+                  body: { isPublic: b.dataset.pub !== "true" }
+                });
+                loadWorkspace();
+              } catch (err) {
+                showNotice(document.getElementById("pf-feedback"), "error", err.message);
+              }
+            })
+          );
+
+          document.querySelectorAll(".btn-del-pf").forEach((b) =>
+            b.addEventListener("click", async () => {
+              try {
+                await api.request(`/api/member/portfolio/${encodeURIComponent(b.dataset.id)}`, { method: "DELETE" });
+                loadWorkspace();
+              } catch (err) {
+                showNotice(document.getElementById("pf-feedback"), "error", err.message);
+              }
+            })
+          );
+
+          /* Leaderboard & Tasks */
+          const pubLb = await api.request("/api/public/leaderboard");
+          document.getElementById("ws-leaderboard-body").innerHTML = (pubLb.leaderboard || [])
+            .map((m, i) => `<tr><td>#${i + 1}</td><td>${esc(m.name)}</td><td>${esc(m.tenure || "—")}</td><td style="color:var(--yellow);font-weight:700;">${m.appreciationPoints}</td></tr>`)
+            .join("");
+
+          document.getElementById("ws-tasks-list").innerHTML = (data.tasks || []).length
+            ? data.tasks.map((t) => `<div style="padding:12px;border:1px solid var(--line);border-radius:6px;"><strong>${esc(t.title)}</strong> <span class="tag tag-yellow">+${t.points} pts</span><p style="margin:6px 0;font-size:13px;color:var(--muted);">${esc(t.desc)}</p><button type="button" class="btn btn-sm btn-claim-task" data-id="${esc(t.id)}" ${t.claimedByMe ? "disabled" : ""}>${t.claimedByMe ? "Claimed" : "Claim Task"}</button></div>`).join("")
+            : `<div class="empty-state">No open appreciation tasks.</div>`;
+          document.querySelectorAll(".btn-claim-task").forEach((b) =>
+            b.addEventListener("click", async () => {
+              try {
+                await api.request(`/api/portal/tasks/${encodeURIComponent(b.dataset.id)}/claim`, { method: "POST" });
+                showNotice(document.getElementById("lb-feedback"), "success", "Task claimed!");
+                loadWorkspace();
+              } catch (err) {
+                showNotice(document.getElementById("lb-feedback"), "error", err.message);
+              }
+            })
+          );
+
+          /* Private Demerits */
+          document.getElementById("ws-demerits-list").innerHTML = (data.demerits || []).length
+            ? data.demerits.map((d) => `<div class="notice notice-error"><strong>${d.points} pts</strong> — ${esc(d.reason)} (${esc(d.issuedAt)})</div>`).join("")
+            : `<div class="notice notice-success">Zero system demerits on your private accountability record.</div>`;
+
+          if (u.role === "admin") {
+            const adminData = await api.request("/api/admin/overview");
+            document.getElementById("admin-reviews-list").innerHTML = (adminData.peerRatings || []).length
+              ? adminData.peerRatings.map((r) => `<div style="padding:10px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;"><strong>${esc(r.fromName)} → ${esc(r.target)}</strong> (${r.stars}/5 · ${esc(r.project)})<p style="margin:4px 0 0;color:var(--muted);">${esc(r.notes)}</p></div>`).join("")
+              : `<div class="empty-state">No peer reviews submitted yet.</div>`;
+
+            document.getElementById("admin-members-body").innerHTML = (adminData.members || []).length
+              ? adminData.members.map((m) => `<tr><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${esc(m.roleTitle || "Member")}</td><td>${esc(m.tenure || "—")}</td><td style="color:var(--yellow);font-weight:700;">${m.appreciationPoints || 0}</td></tr>`).join("")
+              : `<tr><td colspan="5">No members found.</td></tr>`;
+
+            const appList = document.getElementById("admin-applications-list");
+            appList.innerHTML = (adminData.applications || []).length
+              ? adminData.applications.map((a) => `
+                <div style="padding:10px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;">
+                  <strong>${esc(a.track)}</strong> — ${esc(a.applicantName)} (${esc(a.city)})
+                  <div style="color:var(--muted);margin:4px 0;">Skills: ${esc(a.skills)} · Role: ${esc(a.role)}</div>
+                  <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+                    <select class="admin-app-status" data-id="${esc(a.id)}" style="padding:6px 8px;background:var(--graphite-deep);border:1px solid var(--line-strong);border-radius:4px;color:var(--white);font-size:12px;">
+                      ${["Submitted", "Under Review", "Accepted", "Completed"].map((s) => `<option ${a.status === s ? "selected" : ""}>${s}</option>`).join("")}
+                    </select>
+                  </div>
+                </div>
+              `).join("")
+              : `<div class="empty-state">No project collaboration applications yet.</div>`;
+
+            appList.querySelectorAll(".admin-app-status").forEach((sel) =>
+              sel.addEventListener("change", async () => {
+                try {
+                  await api.request(`/api/admin/applications/${encodeURIComponent(sel.dataset.id)}`, {
+                    method: "PATCH",
+                    body: { status: sel.value }
+                  });
+                  loadWorkspace();
+                } catch (_) {}
+              })
+            );
+
+            const progList = document.getElementById("admin-progress-list");
+            progList.innerHTML = (adminData.progress || []).length
+              ? adminData.progress.map((p) => `
+                <div style="padding:10px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <strong>${esc(p.memberName)} — ${esc(p.category)}</strong>
+                    <button type="button" class="btn btn-sm btn-verify-prog" data-id="${esc(p.id)}" data-ver="${p.verified}">${p.verified ? "Verified ✓" : "Mark Verified"}</button>
+                  </div>
+                  <div style="color:var(--muted);margin-top:4px;">${esc(p.title)}</div>
+                </div>
+              `).join("")
+              : `<div class="empty-state">No member milestones logged yet.</div>`;
+
+            progList.querySelectorAll(".btn-verify-prog").forEach((b) =>
+              b.addEventListener("click", async () => {
+                try {
+                  await api.request(`/api/admin/progress/${encodeURIComponent(b.dataset.id)}`, {
+                    method: "PATCH",
+                    body: { verified: b.dataset.ver !== "true" }
+                  });
+                  loadWorkspace();
+                } catch (_) {}
+              })
+            );
+          }
+        } catch (err) {
+          api.setToken("");
+          authSec.classList.remove("hidden");
+          wsSec.classList.add("hidden");
+          if (window.interactupSyncHeaderPortal) window.interactupSyncHeaderPortal(false);
+        }
+      }
+
+      document.getElementById("btn-copy-pf-link").addEventListener("click", async () => {
+        if (!currentShareUrl) return;
+        try {
+          await navigator.clipboard.writeText(currentShareUrl);
+          showNotice(document.getElementById("pf-feedback"), "success", "Shareable public portfolio link copied to clipboard.");
+        } catch (_) {
+          showNotice(document.getElementById("pf-feedback"), "warning", "Copy failed; select and copy the URL shown above.");
+        }
+      });
+
+      document.getElementById("ws-join-init-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("ws-init-feedback");
+        try {
+          await api.request("/api/member/initiatives", {
+            method: "POST",
+            body: { name: initSelect.value, joined: true }
+          });
+          showNotice(fb, "success", `Added "${initSelect.value}" to your Active Community Pathways.`);
+          loadWorkspace();
+        } catch (err) {
+          showNotice(fb, "error", err.message);
+        }
+      });
+
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("login-feedback");
+        fb.className = "notice";
+        fb.classList.remove("hidden");
+        try {
+          const res = await api.request("/api/auth/login", {
+            method: "POST",
+            body: {
+              email: document.getElementById("login-email").value.trim(),
+              password: document.getElementById("login-password").value
+            }
+          });
+          api.setToken(res.token);
+          fb.classList.add("notice-success");
+          fb.textContent = "Signed in securely!";
+          window.interactupAudio.playSuccess();
+          await loadWorkspace();
+        } catch (err) {
+          fb.classList.add("notice-error");
+          fb.textContent = err.message;
+        }
+      });
+
+      document.getElementById("register-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("reg-feedback");
+        fb.className = "notice";
+        fb.classList.remove("hidden");
+        try {
+          const res = await api.request("/api/auth/register", {
+            method: "POST",
+            body: {
+              name: document.getElementById("reg-name").value.trim(),
+              email: document.getElementById("reg-email").value.trim(),
+              password: document.getElementById("reg-password").value
+            }
+          });
+          api.setToken(res.token);
+          fb.classList.add("notice-success");
+          fb.textContent = "Account created and signed in!";
+          window.interactupAudio.playSuccess();
+          await loadWorkspace();
+        } catch (err) {
+          fb.classList.add("notice-error");
+          fb.textContent = err.message;
+        }
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        api.setToken("");
+        loadWorkspace();
+      });
+      document.getElementById("btn-refresh-dashboard").addEventListener("click", loadWorkspace);
+
+      document.getElementById("tracker-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("tr-feedback");
+        const title = document.getElementById("tr-title").value.trim();
+        if (!title) return showNotice(fb, "error", "Please enter a milestone description.");
+        try {
+          await api.request("/api/member/progress", {
+            method: "POST",
+            body: { category: document.getElementById("tr-cat").value, title }
+          });
+          document.getElementById("tr-title").value = "";
+          showNotice(fb, "success", "Milestone saved as Self-Reported progress.");
+          loadWorkspace();
+        } catch (err) {
+          showNotice(fb, "error", err.message);
+        }
+      });
+
+      document.getElementById("portfolio-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("pf-feedback");
+        const title = document.getElementById("pf-title").value.trim();
+        const summary = document.getElementById("pf-summary").value.trim();
+        if (!title || !summary) return showNotice(fb, "error", "Title and summary are required.");
+        try {
+          await api.request("/api/member/portfolio", {
+            method: "POST",
+            body: {
+              kind: document.getElementById("pf-kind").value,
+              title,
+              summary,
+              isPublic: document.getElementById("pf-public").checked
+            }
+          });
+          e.target.reset();
+          showNotice(fb, "success", "Achievement added to your Digital Portfolio.");
+          loadWorkspace();
+        } catch (err) {
+          showNotice(fb, "error", err.message);
+        }
+      });
+
+      document.getElementById("peer-review-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("pr-feedback");
+        try {
+          await api.request("/api/portal/reviews", {
+            method: "POST",
+            body: {
+              target: document.getElementById("pr-target").value.trim(),
+              project: document.getElementById("pr-project").value.trim(),
+              stars: Number(document.getElementById("pr-stars").value),
+              notes: document.getElementById("pr-notes").value.trim()
+            }
+          });
+          showNotice(fb, "success", "Confidential review submitted to authorized admin view.");
+          e.target.reset();
+        } catch (err) {
+          showNotice(fb, "error", err.message);
+        }
+      });
+
+      document.getElementById("admin-add-member-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("am-feedback");
+        try {
+          await api.request("/api/admin/members", {
+            method: "POST",
+            body: {
+              name: document.getElementById("am-name").value.trim(),
+              email: document.getElementById("am-email").value.trim(),
+              password: document.getElementById("am-password").value,
+              roleTitle: document.getElementById("am-role-title").value.trim(),
+              tenure: document.getElementById("am-tenure").value.trim()
+            }
+          });
+          showNotice(fb, "success", "Member created with scrypt-hashed password.");
+          e.target.reset();
+          loadWorkspace();
+        } catch (err) {
+          showNotice(fb, "error", err.message);
+        }
+      });
+
+      document.getElementById("admin-award-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("aw-feedback");
+        try {
+          await api.request("/api/admin/appreciations", {
+            method: "POST",
+            body: {
+              email: document.getElementById("aw-email").value.trim(),
+              points: Number(document.getElementById("aw-pts").value),
+              reason: document.getElementById("aw-reason").value.trim()
+            }
+          });
+          showNotice(fb, "success", "Appreciation points awarded.");
+          e.target.reset();
+          loadWorkspace();
+        } catch (err) {
+          showNotice(fb, "error", err.message);
+        }
+      });
+
+      document.getElementById("admin-cert-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("ac-feedback");
+        try {
+          const res = await api.request("/api/admin/certificates", {
+            method: "POST",
+            body: {
+              email: document.getElementById("ac-email").value.trim(),
+              title: document.getElementById("ac-title").value.trim(),
+              tier: document.getElementById("ac-tier").value,
+              id: document.getElementById("ac-id").value.trim()
+            }
+          });
+          showNotice(fb, "success", `Issued certificate ${res.certificate.id} to ${res.certificate.recipientName}.`);
+          e.target.reset();
+          loadWorkspace();
+        } catch (err) {
+          showNotice(fb, "error", err.message);
+        }
+      });
+
+      document.getElementById("admin-demerit-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("ad-feedback");
+        try {
+          await api.request("/api/admin/demerits", {
+            method: "POST",
+            body: {
+              email: document.getElementById("ad-email").value.trim(),
+              points: Number(document.getElementById("ad-pts").value),
+              reason: document.getElementById("ad-reason").value.trim()
+            }
+          });
+          showNotice(fb, "success", "Private accountability demerit recorded.");
+          e.target.reset();
+          loadWorkspace();
+        } catch (err) {
+          showNotice(fb, "error", err.message);
+        }
+      });
+
+      /* Local Browser Self-Practice Log */
+      function renderLocalPractice() {
+        const logs = JSON.parse(localStorage.getItem("interactup_self_practice_logs") || "[]");
+        const box = document.getElementById("local-practice-list");
+        box.innerHTML = logs.length
+          ? logs.map((l) => `<div style="padding:12px;border:1px solid var(--line);border-radius:6px;"><span class="tag tag-yellow">Self-Practice (Unverified)</span> <strong style="margin-left:6px;">${esc(l.title)}</strong><div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${esc(l.metric)} · ${esc(l.date.slice(0, 10))}</div></div>`).join("")
+          : `<div class="empty-state">No local practice logs saved yet. Complete a session in the <a href="speak-booth.html" style="color:var(--yellow);">30-Second Speaker Booth</a> and click "Save to Self-Practice Log".</div>`;
+      }
+      document.getElementById("btn-clear-local-practice").addEventListener("click", () => {
+        localStorage.removeItem("interactup_self_practice_logs");
+        renderLocalPractice();
+      });
+
+      renderLocalPractice();
+      const pfMemberId = new URLSearchParams(window.location.search).get("portfolio");
+      checkBackend().then((ok) => {
+        if (pfMemberId) renderPublicPortfolio(pfMemberId);
+        else if (ok) loadWorkspace();
+      });
+    });
+  </script>
+</body>
+</html>

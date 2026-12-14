@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Experience Gallery | InteractUp</title>
+  <meta name="description" content="Explore Leader Talks (Bain, Paytm, Volvo India), Debates & Battles, Reels & Clips, and Workshops & Meetups from InteractUp.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="event-gallery">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">Live Experience Gallery</span>
+    </nav>
+    <span class="tag tag-yellow">19 Verified Community Archive Items</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">COMMUNITY LIVE ARCHIVE</span>
+        <h1 class="page-title">MOMENTS THAT MOVE <span class="accent">THE COMMUNITY.</span></h1>
+        <p class="lead-copy">
+          Real-life glimpses of our InspireTalk masterclasses (including speakers from Bain &amp; Company, Paytm, and Volvo India), mock press simulations, Turncoat &amp; JAM debate battles, and offline city meetups.
+        </p>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:20px;">
+          <div class="filter-bar" id="gallery-filters" style="margin:0;">
+            <button type="button" class="filter-pill active" data-filter="all">All Archive (19)</button>
+            <button type="button" class="filter-pill" data-filter="talks">Leader Talks</button>
+            <button type="button" class="filter-pill" data-filter="battles">Debates &amp; Battles</button>
+            <button type="button" class="filter-pill" data-filter="videos">Reels &amp; Clips</button>
+            <button type="button" class="filter-pill" data-filter="workshops">Workshops &amp; Meetups</button>
+          </div>
+          <div class="field" style="min-width:230px;margin:0;">
+            <label for="gallery-search">Search Gallery</label>
+            <input type="search" id="gallery-search" placeholder="Search speaker or event...">
+          </div>
+        </div>
+
+        <div class="grid-3 reveal" id="gallery-grid" style="margin-top:24px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-dialog" style="width:min(760px,100%);">
+      <div class="modal-header">
+        <div>
+          <span class="card-kicker" id="lb-tag">ARCHIVE</span>
+          <h2 id="lb-title" style="margin:4px 0 0;font-size:1.3rem;">Event</h2>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-lb" aria-label="Close lightbox">✕</button>
+      </div>
+      <div id="lb-media" style="border-radius:var(--radius-md);overflow:hidden;background:var(--graphite-deep);border:1px solid var(--line);"></div>
+      <p id="lb-desc" style="margin:14px 0 0;color:var(--muted);font-size:14px;"></p>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DATA = window.INTERACTUP_DATA;
+      const esc = window.interactupEscape;
+      let activeFilter = "all";
+      const grid = document.getElementById("gallery-grid");
+      const searchEl = document.getElementById("gallery-search");
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const items = DATA.galleryItems.filter((it) => {
+          if (activeFilter !== "all" && it.category !== activeFilter) return false;
+          if (q && !`${it.title} ${it.desc} ${it.tag}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (!items.length) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No gallery items match that filter.</div>`;
+          return;
+        }
+
+        grid.innerHTML = items
+          .map((it) => {
+            const thumb = it.type === "video" ? `../${it.poster}` : `../${it.src}`;
+            return `
+              <article class="card" style="padding:0;overflow:hidden;">
+                <div style="position:relative;aspect-ratio:16/10;background:var(--graphite-deep);overflow:hidden;">
+                  <img src="${esc(thumb)}" alt="${esc(it.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                  <span class="tag tag-yellow" style="position:absolute;top:10px;left:10px;background:rgba(35,36,39,0.9);">${esc(it.tag)}${it.type === "video" ? " · Video" : ""}</span>
+                </div>
+                <div style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1;">
+                  <h3 style="margin:0;">${esc(it.title)}</h3>
+                  <p>${esc(it.desc)}</p>
+                  <button type="button" class="btn btn-sm btn-open-lb" data-id="${esc(it.id)}" style="margin-top:auto;align-self:flex-start;">${it.type === "video" ? "Watch Clip ↗" : "Inspect Photo ↗"}</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll(".btn-open-lb").forEach((b) =>
+          b.addEventListener("click", () => openLightbox(b.dataset.id))
+        );
+      }
+
+      const lbModal = document.getElementById("lightbox-modal");
+      function openLightbox(id) {
+        const it = DATA.galleryItems.find((x) => x.id === id);
+        if (!it) return;
+        document.getElementById("lb-tag").textContent = it.tag;
+        document.getElementById("lb-title").textContent = it.title;
+        document.getElementById("lb-desc").textContent = it.desc;
+        const media = document.getElementById("lb-media");
+        if (it.type === "video") {
+          media.innerHTML = `<video controls playsinline poster="../${esc(it.poster)}" style="width:100%;max-height:430px;display:block;"><source src="${esc(it.src)}" type="video/mp4">Your browser cannot play inline video. <a href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">Open video directly</a></video>`;
+        } else {
+          media.innerHTML = `<img src="../${esc(it.src)}" alt="${esc(it.title)}" style="width:100%;max-height:460px;object-fit:contain;margin:auto;">`;
+        }
+        lbModal.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lbModal.classList.remove("open");
+        document.getElementById("lb-media").innerHTML = "";
+      }
+      document.getElementById("btn-close-lb").addEventListener("click", closeLightbox);
+      lbModal.addEventListener("click", (e) => { if (e.target === lbModal) closeLightbox(); });
+
+      document.querySelectorAll("#gallery-filters .filter-pill").forEach((p) =>
+        p.addEventListener("click", () => {
+          document.querySelectorAll("#gallery-filters .filter-pill").forEach((x) => x.classList.remove("active"));
+          p.classList.add("active");
+          activeFilter = p.dataset.filter;
+          render();
+        })
+      );
+      searchEl.addEventListener("input", render);
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Circle | InteractUp</title>
+  <meta name="description" content="Answer three brief questions about your profile, upskilling priority, and weekly commitment to match with verified InteractUp initiatives.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="circle-matches">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">Find Your Circle</span>
+    </nav>
+    <span class="tag tag-green">3-Stage Official Matching Questionnaire</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">CIRCLE MATCHMAKER</span>
+        <h1 class="page-title">FIND YOUR <span class="accent">PERFECT CIRCLE.</span></h1>
+        <p class="lead-copy">
+          Answer three questions about your current profile, highest upskilling priority, and weekly commitment to get matched with the verified InteractUp initiatives built for your goals.
+        </p>
+
+        <div class="panel reveal" style="max-width:780px;margin-top:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="card-kicker" id="quiz-step-label">STEP 1 OF 3</span>
+            <span id="quiz-pct" style="font-size:12px;color:var(--yellow);font-weight:700;">0%</span>
+          </div>
+          <div style="height:6px;background:var(--graphite-deep);border-radius:999px;overflow:hidden;margin-bottom:24px;">
+            <div id="quiz-bar" style="width:0%;height:100%;background:var(--yellow);transition:width 0.3s ease;"></div>
+          </div>
+
+          <form id="circle-quiz-form" novalidate>
+            <div class="field">
+              <label for="q-profile">01 — WHAT IS YOUR CURRENT PROFILE?</label>
+              <select id="q-profile" required>
+                <option value="">Choose your profile</option>
+                <option value="student">Undergraduate Student (All Streams &amp; Disciplines)</option>
+                <option value="mba-ca">Postgraduate or Specialized Degree (MBA, CA, Law, Medical, Tech)</option>
+                <option value="founder">Early Stage Founder or Entrepreneur</option>
+                <option value="professional">General Corporate Working Professional</option>
+                <option value="creative">Creative Writer, Actor, or Artist</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="q-priority">02 — WHAT IS YOUR HIGHEST UPSKILLING PRIORITY?</label>
+              <select id="q-priority" required>
+                <option value="">Choose your priority</option>
+                <option value="speaking">Impromptu Speaking, Stage Fear &amp; Fluency</option>
+                <option value="branding">Personal Branding &amp; LinkedIn Networks</option>
+                <option value="friendship">Mental Wellness, Support &amp; True Friends</option>
+                <option value="valuation">Structured Problem-Solving, AI, Strategy &amp; Analytical Skills</option>
+                <option value="business">Pitching Startups &amp; Co-Building Ventures</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="q-commitment">03 — WHAT IS YOUR WEEKLY COMMITMENT CAPABILITY?</label>
+              <select id="q-commitment" required>
+                <option value="">Choose your availability</option>
+                <option value="high">Highly consistent: Active weekly meetings</option>
+                <option value="medium">Flexible: Bi-weekly workshops &amp; panels</option>
+                <option value="low">Casual: Weekend debates &amp; open community sessions</option>
+              </select>
+            </div>
+
+            <div id="quiz-error" class="notice notice-error hidden" aria-live="polite"></div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Find My Curated Initiatives ↗</button>
+              <button type="reset" class="btn">Restart Quiz</button>
+            </div>
+          </form>
+
+          <div id="quiz-results" class="hidden" style="margin-top:26px;" aria-live="polite">
+            <span class="card-kicker">YOUR CURATED INITIATIVE MATCHES</span>
+            <h2 style="margin:6px 0 14px;font-size:1.35rem;">Recommended InteractUp Ecosystems</h2>
+            <div id="quiz-cards" style="display:grid;gap:14px;"></div>
+
+            <div class="notice" style="margin-top:18px;">
+              <strong>Authentic Community Policy:</strong> InteractUp never displays fabricated "live online peers" or fake peer availability. Join the <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:underline;">Official InteractUp WhatsApp Community ↗</a> or register directly via the initiative portals above to connect with real peers.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DATA = window.INTERACTUP_DATA;
+      const esc = window.interactupEscape;
+      const form = document.getElementById("circle-quiz-form");
+      const pEl = document.getElementById("q-profile");
+      const gEl = document.getElementById("q-priority");
+      const cEl = document.getElementById("q-commitment");
+
+      function updateProgress() {
+        const filled = [pEl.value, gEl.value, cEl.value].filter(Boolean).length;
+        const pct = Math.round((filled / 3) * 100);
+        document.getElementById("quiz-bar").style.width = `${pct}%`;
+        document.getElementById("quiz-pct").textContent = `${pct}%`;
+        document.getElementById("quiz-step-label").textContent = filled === 3 ? "READY TO MATCH" : `STEP ${Math.min(3, filled + 1)} OF 3`;
+      }
+      [pEl, gEl, cEl].forEach((el) => el.addEventListener("change", updateProgress));
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const profile = pEl.value;
+        const priority = gEl.value;
+        const commitment = cEl.value;
+        const errBox = document.getElementById("quiz-error");
+        if (!profile || !priority || !commitment) {
+          errBox.textContent = "Please answer all three questions (Profile, Priority, and Weekly Commitment) to generate your matches.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        errBox.classList.add("hidden");
+
+        /* Official Initiative Matching Rules */
+        let matchedIds = [];
+        if (priority === "speaking") {
+          matchedIds = ["fluency-weekend-sessions", "core-student-community", "theatre-group"];
+        } else if (priority === "branding") {
+          matchedIds = ["linkedin-personal-branding", "mind-nutrients"];
+        } else if (priority === "friendship") {
+          matchedIds = ["connect-circle", "interactup-social", "theatre-group"];
+        } else if (priority === "business") {
+          matchedIds = ["startup-group", "blueprint-syndicate", "live-projects"];
+        } else {
+          if (profile === "student") matchedIds = ["fluency-weekend-sessions", "core-student-community", "connect-circle"];
+          else if (profile === "mba-ca") matchedIds = ["mind-nutrients", "live-projects", "linkedin-personal-branding"];
+          else if (profile === "founder") matchedIds = ["startup-group", "blueprint-syndicate", "linkedin-personal-branding"];
+          else if (profile === "professional") matchedIds = ["interactup-professionals", "mind-nutrients", "interactup-international"];
+          else matchedIds = ["theatre-group", "connect-circle", "fluency-weekend-sessions"];
+        }
+
+        if (commitment === "high" && !matchedIds.includes("mind-nutrients")) {
+          matchedIds.push("mind-nutrients");
+        }
+        if (profile === "creative" && !matchedIds.includes("theatre-group")) {
+          matchedIds.unshift("theatre-group");
+        }
+
+        const uniqueIds = Array.from(new Set(matchedIds));
+        const matches = uniqueIds.map((id) => DATA.initiatives.find((item) => item.id === id)).filter(Boolean);
+        document.getElementById("quiz-cards").innerHTML = matches
+          .map((m) => `
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h3 style="margin:0;">${esc(m.name)}</h3>
+                <span class="tag ${m.costType === "free" ? "tag-green" : "tag-yellow"}">${esc(m.cost)} · ${esc(m.duration)}</span>
+              </div>
+              <p>${esc(m.desc)}</p>
+              <p style="font-size:12.5px;"><strong style="color:var(--white);">Benefits:</strong> ${esc(m.benefits)}</p>
+              <div class="btn-row" style="margin-top:6px;">
+                <a class="btn btn-primary btn-sm" href="${esc(m.applyUrl)}" target="_blank" rel="noopener noreferrer">${esc(m.applyLabel)} ↗</a>
+                <a class="btn btn-sm" href="initiatives.html#${esc(m.id)}">Full Initiative Details ↗</a>
+              </div>
+            </article>
+          `)
+          .join("");
+
+        document.getElementById("quiz-results").classList.remove("hidden");
+        window.interactupAudio.playSuccess();
+      });
+
+      form.addEventListener("reset", () => {
+        setTimeout(updateProgress, 10);
+        document.getElementById("quiz-error").classList.add("hidden");
+        document.getElementById("quiz-results").classList.add("hidden");
+      });
+    });
+  </script>
+</body>
+</html>

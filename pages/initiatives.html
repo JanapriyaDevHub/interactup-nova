@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13+ Initiatives &amp; Smart Opportunity Finder | InteractUp</title>
+  <meta name="description" content="Explore all 13 official InteractUp initiatives and filter opportunities by academic discipline, skills, interests, location, and weekly availability.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="initiatives">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">Initiatives &amp; Smart Opportunity Finder</span>
+    </nav>
+    <span class="tag tag-new">Official 13 Ecosystems + New Opportunity Finder</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">ENHANCED INITIATIVE DISCOVERY · SMART OPPORTUNITY FINDER</span>
+        <h1 class="page-title">FIND YOUR <span class="accent">ECOSYSTEM &amp; OPPORTUNITIES.</span></h1>
+        <p class="lead-copy">
+          Browse all 13 verified InteractUp initiatives with their original names, purpose, target audience, activities, benefits, and official application links—or filter by your discipline, skills, career goal, and availability.
+        </p>
+
+        <!-- Smart Opportunity Finder Panel (NEW FEATURE) -->
+        <div class="panel reveal" style="margin-top:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+            <div>
+              <span class="tag tag-new">NEW FEATURE · SMART OPPORTUNITY FINDER</span>
+              <h2 style="margin:8px 0 0;font-size:1.3rem;">Filter Real Initiatives &amp; Project Tracks</h2>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-reset-finder">Reset Filters</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="field" style="margin-bottom:0;">
+              <label for="finder-search">Search Keyword</label>
+              <input type="search" id="finder-search" placeholder="e.g. Debate, AI, Audit, Theatre...">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="finder-discipline">Academic Discipline / Stream</label>
+              <select id="finder-discipline">
+                <option value="all">All Disciplines</option>
+                <option value="engineering">Engineering &amp; Tech</option>
+                <option value="management">Management / MBA</option>
+                <option value="commerce">Commerce / Finance / CA</option>
+                <option value="law">Law &amp; Policy</option>
+                <option value="medical">Medical &amp; Healthcare</option>
+                <option value="arts">Arts, Media &amp; Sciences</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="finder-skill">Skill / Career Interest</label>
+              <select id="finder-skill">
+                <option value="all">All Skills &amp; Goals</option>
+                <option value="public-speaking">Public Speaking &amp; Stage Confidence</option>
+                <option value="debate">Debate &amp; Impromptu Expression</option>
+                <option value="leadership">Leadership &amp; Volunteering</option>
+                <option value="ai-tools">AI Workflows, Strategy &amp; Valuation</option>
+                <option value="operations">Field Audits &amp; Live Operations</option>
+                <option value="startups">Startups, MVP &amp; Pitching</option>
+                <option value="personal-branding">LinkedIn &amp; Personal Branding</option>
+                <option value="wellness">Mental Wellness &amp; Friendships</option>
+                <option value="networking">Professional Networking &amp; Referrals</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="finder-category">Ecosystem Category</label>
+              <select id="finder-category">
+                <option value="all">All 13 Ecosystems</option>
+                <option value="soft">Soft Skills &amp; Stage</option>
+                <option value="hard">Hard Skills &amp; Careers</option>
+                <option value="exec">Execution &amp; Startups</option>
+                <option value="community">Wellness &amp; Global</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="finder-commitment">Weekly Availability</label>
+              <select id="finder-commitment">
+                <option value="all">Any Availability</option>
+                <option value="casual">Casual (Weekends / Monthly)</option>
+                <option value="flexible">Flexible (Bi-weekly / Cohort)</option>
+                <option value="consistent">Consistent Weekly Ownership</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="finder-mode">Location / Delivery Mode</label>
+              <select id="finder-mode">
+                <option value="all">All Modes (Online &amp; Pan-India)</option>
+                <option value="online">Online / Remote</option>
+                <option value="pan-india">On-Ground / City Chapters</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="finder-count" class="notice" style="margin-top:18px;margin-bottom:0;" aria-live="polite"></p>
+        </div>
+
+        <!-- Detailed Initiatives List -->
+        <div id="initiatives-detail-list" style="display:grid;gap:18px;margin-top:28px;"></div>
+      </div>
+    </section>
+
+    <!-- Related Live Project Tracks -->
+    <section class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">PAN-INDIA FIELD &amp; CORPORATE TRACKS</span>
+        <h2 class="section-title">VERIFIED <span class="accent">LIVE PROJECT TRACKS.</span></h2>
+        <div class="grid-3" id="finder-live-projects" style="margin-top:22px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DATA = window.INTERACTUP_DATA;
+      const esc = window.interactupEscape;
+
+      const els = {
+        search: document.getElementById("finder-search"),
+        discipline: document.getElementById("finder-discipline"),
+        skill: document.getElementById("finder-skill"),
+        category: document.getElementById("finder-category"),
+        commitment: document.getElementById("finder-commitment"),
+        mode: document.getElementById("finder-mode"),
+        count: document.getElementById("finder-count"),
+        list: document.getElementById("initiatives-detail-list")
+      };
+
+      function render() {
+        const q = els.search.value.trim().toLowerCase();
+        const disc = els.discipline.value;
+        const skill = els.skill.value;
+        const cat = els.category.value;
+        const comm = els.commitment.value;
+        const mode = els.mode.value;
+
+        const matches = DATA.initiatives.filter((item) => {
+          if (cat !== "all" && item.category !== cat) return false;
+          if (disc !== "all" && !item.disciplines.includes(disc)) return false;
+          if (skill !== "all" && !item.skills.includes(skill)) return false;
+          if (comm !== "all" && !item.commitment.includes(comm)) return false;
+          if (mode === "online" && !item.mode.toLowerCase().includes("online")) return false;
+          if (mode === "pan-india" && !(item.mode.toLowerCase().includes("city") || item.mode.toLowerCase().includes("ground") || item.mode.toLowerCase().includes("campus") || item.mode.toLowerCase().includes("hybrid"))) return false;
+          if (q) {
+            const hay = `${item.name} ${item.desc} ${item.purpose} ${item.audience} ${item.activities.join(" ")} ${item.benefits}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        els.count.innerHTML = `Showing <strong>${matches.length}</strong> of <strong>${DATA.initiatives.length}</strong> verified InteractUp initiatives matching your criteria.`;
+
+        if (!matches.length) {
+          els.list.innerHTML = `<div class="empty-state">No official initiatives match that exact filter combination. Try resetting filters or broadening your availability.</div>`;
+          return;
+        }
+
+        els.list.innerHTML = matches
+          .map((item) => `
+            <article class="card" id="${esc(item.id)}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+                <div>
+                  <span class="card-kicker">${esc(item.number)} / ${esc(item.categoryLabel)} · ${esc(item.kicker)}</span>
+                  <h3 style="font-size:1.35rem;margin-top:6px;">${esc(item.name)}</h3>
+                </div>
+                <div class="tag-row" style="margin:0;">
+                  <span class="tag ${item.costType === "free" ? "tag-green" : "tag-yellow"}">${esc(item.cost)}</span>
+                  <span class="tag">${esc(item.duration)}</span>
+                  <span class="tag">${esc(item.mode)}</span>
+                </div>
+              </div>
+              <p><strong style="color:var(--white);">Description:</strong> ${esc(item.desc)}</p>
+              <div class="grid-2" style="margin-top:8px;">
+                <div style="padding:14px;background:var(--graphite-deep);border-radius:var(--radius-sm);border:1px solid var(--line);">
+                  <span class="card-kicker">PURPOSE &amp; AUDIENCE</span>
+                  <p style="margin-top:6px;"><strong style="color:var(--white);">Purpose:</strong> ${esc(item.purpose)}</p>
+                  <p style="margin-top:6px;"><strong style="color:var(--white);">Intended For:</strong> ${esc(item.audience)}</p>
+                </div>
+                <div style="padding:14px;background:var(--graphite-deep);border-radius:var(--radius-sm);border:1px solid var(--line);">
+                  <span class="card-kicker">ACTIVITIES &amp; BENEFITS</span>
+                  <ul style="margin:6px 0 8px;padding-left:18px;color:var(--muted);font-size:13px;">
+                    ${item.activities.map((a) => `<li>${esc(a)}</li>`).join("")}
+                  </ul>
+                  <p><strong style="color:var(--white);">Benefits:</strong> ${esc(item.benefits)}</p>
+                </div>
+              </div>
+              <div class="btn-row" style="margin-top:12px;">
+                <a class="btn btn-primary btn-sm" href="${esc(item.applyUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.applyLabel)} ↗</a>
+                ${item.secondaryUrl ? `<a class="btn btn-sm" href="${esc(item.secondaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.secondaryLabel)} ↗</a>` : ""}
+                ${item.pageUrl ? `<a class="btn btn-sm" href="${esc(item.pageUrl)}">Open Dedicated Page ↗</a>` : ""}
+              </div>
+            </article>
+          `)
+          .join("");
+      }
+
+      [els.search, els.discipline, els.skill, els.category, els.commitment, els.mode].forEach((ctrl) => {
+        ctrl.addEventListener("input", render);
+        ctrl.addEventListener("change", render);
+      });
+
+      document.getElementById("btn-reset-finder").addEventListener("click", () => {
+        els.search.value = "";
+        els.discipline.value = "all";
+        els.skill.value = "all";
+        els.category.value = "all";
+        els.commitment.value = "all";
+        els.mode.value = "all";
+        render();
+      });
+
+      document.getElementById("finder-live-projects").innerHTML = DATA.liveProjectTracks
+        .map((t) => `
+          <article class="card">
+            <span class="card-kicker">${esc(t.badge)}</span>
+            <h3>${esc(t.title)}</h3>
+            <p>${esc(t.desc)}</p>
+            <div class="tag-row">${t.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+            <div class="btn-row" style="margin-top:auto;padding-top:8px;">
+              <a class="btn btn-sm btn-primary" href="startup-launch.html?track=${encodeURIComponent(t.title)}#live-projects-board">Express Interest ↗</a>
+            </div>
+          </article>
+        `)
+        .join("");
+
+      function focusHashInitiative() {
+        const id = (window.location.hash || "").replace(/^#/, "");
+        if (!id) return;
+        let target = document.getElementById(id);
+        if (!target && DATA.initiatives.some((item) => item.id === id)) {
+          els.search.value = "";
+          els.discipline.value = "all";
+          els.skill.value = "all";
+          els.category.value = "all";
+          els.commitment.value = "all";
+          els.mode.value = "all";
+          render();
+          target = document.getElementById(id);
+        }
+        if (target) {
+          document.querySelectorAll(".card-highlight").forEach((c) => c.classList.remove("card-highlight"));
+          target.classList.add("card-highlight");
+          setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+        }
+      }
+
+      render();
+      focusHashInitiative();
+      window.addEventListener("hashchange", focusHashInitiative);
+    });
+  </script>
+</body>
+</html>

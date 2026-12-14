@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Launchpad &amp; Project Collaboration Board | InteractUp</title>
+  <meta name="description" content="Startup Launchpad with MVP testing, co-founder matchmaking, venture pitching, and Project Collaboration Board for Pan-India Live Projects.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="startup-launch">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">Startup Launchpad &amp; Project Collaboration Board</span>
+    </nav>
+    <span class="tag tag-new">Official Launchpad + Project Collaboration Board</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">IDEAS INTO ACTION · BUILDERS LAUNCHPAD</span>
+        <h1 class="page-title">BUILD. TEST. <span class="accent">PITCH.</span></h1>
+        <p class="lead-copy">
+          Turn theories into real execution. Co-create early-stage products, run weekly startup check-ins, test MVPs with fellow builders, match with complementary co-founders, and pitch at safe weekend showcases.
+        </p>
+
+        <div class="grid-3 reveal" style="margin-top:26px;">
+          <article class="card">
+            <span class="card-kicker">01 / VALIDATE</span>
+            <h3>MVP Testing</h3>
+            <p>Weekly peer check-in sessions focused on launching simple functional mockups, resolving roadblocks, and gathering honest early feedback—zero transactional card-swapping.</p>
+          </article>
+          <article class="card card-featured">
+            <span class="card-kicker">02 / CONNECT</span>
+            <h3>Co-Founder Matchmaking</h3>
+            <p>Interconnect with peers across engineering, medicine, law, design, and business who complement your operating qualities and skills.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">03 / PRESENT</span>
+            <h3>Venture Pitching</h3>
+            <p>Share outlines, refine pitch decks, and present early-stage ventures inside supportive weekend showcases and funding expos.</p>
+          </article>
+        </div>
+
+        <div class="grid-2 reveal" style="margin-top:26px;">
+          <div class="panel">
+            <span class="card-kicker">STARTUP CHECK-IN GUIDELINES</span>
+            <h2 style="margin:6px 0 10px;font-size:1.3rem;">Weekly Peer Check-In Protocol</h2>
+            <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.8;">
+              <li>Bring a concrete weekly update: prototype link, customer discovery notes, or operational blocker.</li>
+              <li>Give constructive, actionable feedback—zero ego, pure builder ownership.</li>
+              <li>Connect with Blueprint Syndicate or Start-Up Group peers for cross-stream execution support.</li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://wa.me/918383848516?text=Hi!%20I'm%20interested%20in%20joining%20the%20InteractUp%20Start-Up%20Group." target="_blank" rel="noopener noreferrer">Join Start-Up Group on WhatsApp ↗</a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="card-kicker">OFFICIAL SUBMISSION ROUTE</span>
+            <h2 style="margin:6px 0 10px;font-size:1.3rem;">Submit Pitch Deck / Co-Founder Profile</h2>
+            <p style="font-size:13.5px;color:var(--muted);margin:0;">Submit your startup idea outline, pitch deck, or Blueprint Syndicate co-creation interest via the official InteractUp Google Form.</p>
+            <div class="notice notice-warning" style="margin-top:14px;">
+              Note: The official Google Form (<code>forms.gle/HYiU5XBBmQqhFTzx6</code>) may prompt you to sign in with a Google account before uploading/submitting.
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://forms.gle/HYiU5XBBmQqhFTzx6" target="_blank" rel="noopener noreferrer">Submit Pitch Deck (Google Form) ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE: Project Collaboration Board -->
+    <section class="section section-alt" id="live-projects-board">
+      <div class="container">
+        <span class="tag tag-new">NEW FEATURE · PROJECT COLLABORATION BOARD</span>
+        <h2 class="section-title" style="margin-top:10px;">EXPLORE LIVE PROJECT TRACKS &amp; <span class="accent">EXPRESS INTEREST.</span></h2>
+        <p class="lead-copy">
+          Review required skills for verified Pan-India Live Project tracks and Startup Launchpad initiatives. Authenticated members with a connected backend can submit and track interest directly; otherwise, apply via verified WhatsApp.
+        </p>
+
+        <div class="grid-3 reveal" id="collab-board-grid" style="margin-top:24px;"></div>
+
+        <!-- Express Interest Form -->
+        <div class="panel reveal" id="interest-panel" style="max-width:760px;margin-top:28px;">
+          <span class="card-kicker">SUBMIT PROJECT INTEREST / COLLABORATOR REQUEST</span>
+          <h3 style="margin:6px 0 10px;font-size:1.25rem;">Express Interest in a Project Track</h3>
+          <form id="project-interest-form" novalidate>
+            <div class="grid-2">
+              <div class="field">
+                <label for="pi-track">Select Project Track *</label>
+                <select id="pi-track" required></select>
+              </div>
+              <div class="field">
+                <label for="pi-city">City / Campus *</label>
+                <input id="pi-city" type="text" required placeholder="e.g. Delhi NCR, Bengaluru, Mumbai">
+                <span class="field-error" id="err-pi-city"></span>
+              </div>
+              <div class="field">
+                <label for="pi-skills">Your Relevant Skills *</label>
+                <input id="pi-skills" type="text" required placeholder="e.g. Field research, Excel, Operations, Pitching">
+                <span class="field-error" id="err-pi-skills"></span>
+              </div>
+              <div class="field">
+                <label for="pi-role">Preferred Collaboration Role</label>
+                <select id="pi-role">
+                  <option>Field Observer / Auditor</option>
+                  <option>Research &amp; Data Analyst</option>
+                  <option>Campus Lead / Outreach</option>
+                  <option>Startup Co-Builder / MVP</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pi-notes">Why you want to collaborate (optional)</label>
+              <textarea id="pi-notes" placeholder="Briefly describe relevant coursework, prior projects, or availability..."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Submit to Backend API</button>
+              <button type="button" class="btn" id="btn-pi-whatsapp">Send via Official WhatsApp ↗</button>
+            </div>
+            <div id="pi-feedback" class="notice hidden" style="margin-top:16px;" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DATA = window.INTERACTUP_DATA;
+      const esc = window.interactupEscape;
+
+      const boardGrid = document.getElementById("collab-board-grid");
+      const trackSelect = document.getElementById("pi-track");
+
+      boardGrid.innerHTML = DATA.liveProjectTracks
+        .map((t) => `
+          <article class="card">
+            <span class="card-kicker">${esc(t.badge)}</span>
+            <h3>${esc(t.title)}</h3>
+            <p>${esc(t.desc)}</p>
+            <div class="tag-row">${t.skills.map((s) => `<span class="tag tag-yellow">${esc(s)}</span>`).join("")}</div>
+            <button type="button" class="btn btn-sm btn-select-track" data-title="${esc(t.title)}" style="margin-top:auto;align-self:flex-start;">Express Interest ↓</button>
+          </article>
+        `)
+        .join("");
+
+      trackSelect.innerHTML = [
+        ...DATA.liveProjectTracks.map((t) => `<option value="${esc(t.title)}">${esc(t.title)}</option>`),
+        `<option value="Startup Launchpad — Co-Founder Match">Startup Launchpad — Co-Founder Match</option>`,
+        `<option value="Blueprint Syndicate — Venture Co-Creation">Blueprint Syndicate — Venture Co-Creation</option>`
+      ].join("");
+
+      const preTrack = new URLSearchParams(window.location.search).get("track");
+      if (preTrack && Array.from(trackSelect.options).some((o) => o.value === preTrack)) {
+        trackSelect.value = preTrack;
+      }
+
+      boardGrid.querySelectorAll(".btn-select-track").forEach((b) =>
+        b.addEventListener("click", () => {
+          trackSelect.value = b.dataset.title;
+          document.getElementById("interest-panel").scrollIntoView({ behavior: "smooth" });
+        })
+      );
+
+      function buildMessage() {
+        return `Hi InteractUp team! I want to express interest in: ${trackSelect.value}\nCity/Campus: ${document.getElementById("pi-city").value.trim()}\nSkills: ${document.getElementById("pi-skills").value.trim()}\nRole: ${document.getElementById("pi-role").value}\nNotes: ${document.getElementById("pi-notes").value.trim()}`;
+      }
+
+      function validateProjectFields() {
+        const city = document.getElementById("pi-city").value.trim();
+        const skills = document.getElementById("pi-skills").value.trim();
+        document.getElementById("err-pi-city").textContent = city ? "" : "Enter your city or campus.";
+        document.getElementById("err-pi-skills").textContent = skills ? "" : "List your relevant skills.";
+        return { valid: Boolean(city && skills), city, skills };
+      }
+
+      document.getElementById("btn-pi-whatsapp").addEventListener("click", () => {
+        const { valid } = validateProjectFields();
+        const fb = document.getElementById("pi-feedback");
+        fb.className = "notice";
+        fb.classList.remove("hidden");
+        if (!valid) {
+          fb.classList.add("notice-error");
+          fb.textContent = "Please fill in your City / Campus and Relevant Skills first.";
+          return;
+        }
+        fb.textContent = "Opening pre-filled WhatsApp message to +91 83838 48516...";
+        window.open(`https://wa.me/${DATA.contact.whatsappNumber}?text=${encodeURIComponent(buildMessage())}`, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("project-interest-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { valid, city, skills } = validateProjectFields();
+        const fb = document.getElementById("pi-feedback");
+        fb.className = "notice";
+        fb.classList.remove("hidden");
+
+        if (!valid) {
+          fb.classList.add("notice-error");
+          fb.textContent = "Please complete all required fields.";
+          return;
+        }
+
+        if (!window.interactupApi.getToken()) {
+          fb.classList.add("notice-warning");
+          fb.innerHTML = `Please <a href="portal.html" style="color:var(--yellow);text-decoration:underline;">sign in to your Member Portal</a> to save and track applications in the database, or click <strong>Send via Official WhatsApp</strong> above.`;
+          return;
+        }
+
+        fb.textContent = "Submitting application to backend API...";
+        try {
+          await window.interactupApi.request("/api/projects/interest", {
+            method: "POST",
+            body: {
+              track: trackSelect.value,
+              city,
+              skills,
+              role: document.getElementById("pi-role").value,
+              notes: document.getElementById("pi-notes").value.trim()
+            }
+          });
+          fb.classList.add("notice-success");
+          fb.innerHTML = `Application saved to database! View and track its status in your <a href="portal.html" style="color:var(--yellow);text-decoration:underline;">Member Portal Dashboard</a>.`;
+          window.interactupAudio.playSuccess();
+        } catch (err) {
+          fb.classList.add("notice-error");
+          fb.textContent = `${err.message} You can still apply directly via the Official WhatsApp button.`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

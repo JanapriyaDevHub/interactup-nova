@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements &amp; Interactive Event Calendar | InteractUp</title>
+  <meta name="description" content="Official InteractUp announcements, active competitions, and interactive recurring session calendar with verified registration links.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="announcements">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">Announcements &amp; Event Calendar</span>
+    </nav>
+    <span class="tag tag-new">Official Updates + Interactive Event Calendar</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">COMMUNITY UPDATES &amp; COMPETITIONS</span>
+        <h1 class="page-title">ANNOUNCEMENTS &amp; <span class="accent">EVENT CALENDAR.</span></h1>
+        <p class="lead-copy">
+          Verified community announcements, active competitions, and recurring weekly &amp; monthly session schedules. Only genuine official cadences and verified registration links are displayed—no fabricated dates.
+        </p>
+
+        <h2 class="section-title" style="margin-top:36px;">OFFICIAL <span class="accent">ANNOUNCEMENTS.</span></h2>
+        <div class="grid-3 reveal" id="announcements-grid" style="margin-top:18px;"></div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE: Interactive Event Calendar -->
+    <section class="section section-alt" id="calendar">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
+          <div>
+            <span class="tag tag-new">NEW FEATURE · INTERACTIVE EVENT CALENDAR</span>
+            <h2 class="section-title" style="margin-top:10px;">RECURRING SESSIONS, WORKSHOPS &amp; <span class="accent">MEETS.</span></h2>
+            <p class="lead-copy">Filter InteractUp's verified recurring schedule by session format and open genuine registration links directly.</p>
+          </div>
+          <div class="filter-bar" id="cal-filters" style="margin:0;">
+            <button type="button" class="filter-pill active" data-cat="all">All Formats</button>
+            <button type="button" class="filter-pill" data-cat="speaking">Speaking Sessions</button>
+            <button type="button" class="filter-pill" data-cat="debates">Debates &amp; Competitions</button>
+            <button type="button" class="filter-pill" data-cat="workshops">Workshops &amp; Circles</button>
+            <button type="button" class="filter-pill" data-cat="international">International Meets</button>
+          </div>
+        </div>
+
+        <div id="calendar-list" style="display:grid;gap:14px;margin-top:24px;" class="reveal"></div>
+
+        <div class="notice" style="margin-top:22px;">
+          Note: Exact one-off event dates are announced directly in the <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:underline;">Official InteractUp WhatsApp Community ↗</a>. This calendar strictly represents verified recurring schedules and published official programs without inventing dates.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">ACTIVE COMPETITIONS &amp; SHOWCASES</span>
+        <h2 class="section-title">FEATURED <span class="accent">COMPETITION TRACKS.</span></h2>
+        <div class="grid-3 reveal" style="margin-top:20px;">
+          <article class="card">
+            <span class="card-kicker">ACTIVE COMPETITION</span>
+            <h3>Impromptu Debates &amp; Stage Presence</h3>
+            <p>Get a surprise topic, share your ideas in 2 minutes, and build stage poise in a 100% friendly, supportive environment.</p>
+            <a class="btn btn-primary btn-sm" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" style="margin-top:auto;align-self:flex-start;">Register via WhatsApp ↗</a>
+          </article>
+          <article class="card">
+            <span class="card-kicker">LIVE WORKSHOP</span>
+            <h3>Connect Circle Wellness Mixer</h3>
+            <p>Curated wellness session to share stories, play bonding games, and build authentic supportive friendships.</p>
+            <a class="btn btn-primary btn-sm" href="https://forms.gle/EJ5njy2RpcLyCZdo7" target="_blank" rel="noopener noreferrer" style="margin-top:auto;align-self:flex-start;">Register via Form ↗</a>
+          </article>
+          <article class="card">
+            <span class="card-kicker">ONGOING CHALLENGE</span>
+            <h3>Collaborative Soft Skills Casing Challenge</h3>
+            <p>Solve practical business and social problems in friendly groups of 3 to develop leadership and active communication.</p>
+            <a class="btn btn-primary btn-sm" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" style="margin-top:auto;align-self:flex-start;">Join Cohort ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DATA = window.INTERACTUP_DATA;
+      const esc = window.interactupEscape;
+
+      document.getElementById("announcements-grid").innerHTML = DATA.announcements
+        .map((a) => {
+          const isExternal = /^https?:/.test(a.url);
+          return `
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span class="tag tag-yellow">${esc(a.tag)}</span>
+                <span style="font-size:11.5px;color:var(--muted-dim);">${esc(a.dateLabel)}</span>
+              </div>
+              <h3>${esc(a.title)}</h3>
+              <p>${esc(a.desc)}</p>
+              <a class="btn btn-sm btn-primary" href="${esc(a.url)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} style="margin-top:auto;align-self:flex-start;">${esc(a.cta)} ↗</a>
+            </article>
+          `;
+        })
+        .join("");
+
+      const calList = document.getElementById("calendar-list");
+      function renderCal(cat) {
+        const items = cat === "all" ? DATA.calendarEntries : DATA.calendarEntries.filter((c) => c.category === cat);
+        if (!items.length) {
+          calList.innerHTML = `<div class="empty-state">No recurring entries in this category.</div>`;
+          return;
+        }
+        calList.innerHTML = items
+          .map((c) => `
+            <article class="card" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+              <div style="max-width:740px;">
+                <span class="card-kicker">${esc(c.cadence)}</span>
+                <h3 style="margin:6px 0;">${esc(c.title)}</h3>
+                <p>${esc(c.detail)}</p>
+              </div>
+              <a class="btn btn-primary btn-sm" href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">${esc(c.linkLabel)} ↗</a>
+            </article>
+          `)
+          .join("");
+      }
+
+      document.querySelectorAll("#cal-filters .filter-pill").forEach((pill) =>
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("#cal-filters .filter-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          renderCal(pill.dataset.cat);
+        })
+      );
+      renderCal("all");
+    });
+  </script>
+</body>
+</html>

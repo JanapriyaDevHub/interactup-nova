@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30-Second Speaker Booth | InteractUp</title>
+  <meta name="description" content="Practice impromptu public speaking free with a random topic, 30-second countdown, real-time voice waveform, browser speech transcription, and heuristic pace/filler feedback.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root=".." data-page="speak-booth">
+  <div id="site-header-mount"></div>
+  <div class="breadcrumb-bar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <span class="current">30-Second Speaker Booth</span>
+    </nav>
+    <span class="tag tag-green">100% Free Practice Tool</span>
+  </div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">STAGE ANXIETY ANNIHILATOR</span>
+        <h1 class="page-title">THE 30-SECOND <span class="accent">SPEAKER BOOTH.</span></h1>
+        <p class="lead-copy">
+          Ditch the speech jitters. Get a spontaneous impromptu topic, speak for 30 seconds, watch your real-time audio waveform, and review deterministic pace, filler-word, and keyword diagnostics.
+        </p>
+
+        <div class="panel reveal" style="max-width:920px;margin-top:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+            <span class="pill" id="mic-pill"><span class="live-dot" id="mic-dot" style="background:var(--muted-dim);box-shadow:none;"></span> <span id="mic-status">MICROPHONE NOT STARTED</span></span>
+            <span class="card-kicker">CLIENT-SIDE SPEECH PRACTICE</span>
+          </div>
+
+          <div style="padding:24px;border-radius:var(--radius-md);background:var(--graphite-deep);border:1px solid var(--line);text-align:center;">
+            <span class="card-kicker">YOUR IMPROMPTU TOPIC</span>
+            <h2 id="topic-text" style="margin:12px auto 8px;max-width:700px;font-size:clamp(1.25rem,2.6vw,1.85rem);line-height:1.35;">Click "New Topic" or "Start 30s Challenge" to begin.</h2>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">No preparation. No scripts. Just clear, authentic thoughts.</p>
+          </div>
+
+          <div class="stat-grid" style="margin-top:18px;">
+            <div class="stat-card"><strong id="timer-val">30s</strong><span>Seconds Remaining</span></div>
+            <div class="stat-card"><strong id="words-val">0</strong><span>Words Captured</span></div>
+            <div class="stat-card"><strong id="wpm-val">—</strong><span>Pace (WPM)</span></div>
+            <div class="stat-card"><strong id="fillers-val">—</strong><span>Filler Words</span></div>
+          </div>
+
+          <div style="margin-top:18px;padding:14px;background:var(--graphite-deep);border:1px solid var(--line);border-radius:var(--radius-md);">
+            <canvas id="waveform-canvas" style="width:100%;height:96px;display:block;"></canvas>
+            <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;margin-top:10px;">
+              <div id="progress-fill" style="width:0%;height:100%;background:var(--yellow);transition:width 0.4s linear;"></div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" id="btn-start">Start 30s Challenge</button>
+            <button type="button" class="btn" id="btn-stop" disabled>Stop &amp; Analyse</button>
+            <button type="button" class="btn" id="btn-new-topic">New Topic ↻</button>
+          </div>
+
+          <p class="notice" id="booth-msg" aria-live="polite" style="margin-top:16px;">Allow microphone permission when your browser asks. Live transcription requires Web Speech API support (Chrome / Edge).</p>
+
+          <div style="margin-top:20px;">
+            <span class="card-kicker">LIVE SPEECH TRANSCRIPTION</span>
+            <div id="transcript-box" style="margin-top:8px;min-height:95px;padding:16px;border-radius:var(--radius-sm);background:var(--graphite-deep);border:1px solid var(--line);color:var(--muted);font-size:14px;">
+              Listening for your speech... Start your challenge to begin.
+            </div>
+          </div>
+
+          <!-- Diagnostics Scorecard -->
+          <div id="scorecard" class="result-box hidden" aria-live="polite">
+            <span class="card-kicker">SPEECH COMPLETED · CLIENT-SIDE DIAGNOSTICS</span>
+            <h3 style="margin:6px 0 14px;font-size:1.3rem;">Speaking Session Breakdown</h3>
+            <div class="stat-grid">
+              <div class="stat-card"><strong id="score-fluency">—</strong><span>Fluency Estimate</span><small>Based on pace &amp; fillers</small></div>
+              <div class="stat-card"><strong id="score-relevance">—</strong><span>Topic Keyword Match</span><small>Heuristic keyword check</small></div>
+              <div class="stat-card"><strong id="score-pace">—</strong><span>Pace (WPM)</span><small>Target: 115–155 WPM</small></div>
+              <div class="stat-card"><strong id="score-filler">—</strong><span>Filler Words</span><small>Detected in transcript</small></div>
+            </div>
+            <div id="feedback-detail" style="margin-top:16px;font-size:13.5px;color:var(--white);line-height:1.7;"></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-retry">Retry Challenge ↻</button>
+              <button type="button" class="btn btn-sm" id="btn-share-wa">Share Result on WhatsApp ↗</button>
+              <a class="btn btn-sm" href="https://chat.whatsapp.com/DP8whg5bU2RAB50nalQCEU?mode=ac_t" target="_blank" rel="noopener noreferrer">Join Speaker Booth Group ↗</a>
+              <button type="button" class="btn btn-sm" id="btn-save-practice">Save to Self-Practice Log</button>
+            </div>
+            <p id="save-practice-note" style="font-size:12px;color:var(--muted);margin-top:10px;"></p>
+          </div>
+
+          <p style="font-size:12px;color:var(--muted-dim);margin-top:18px;margin-bottom:0;">
+            Transparency note: This tool runs entirely in your browser using the Web Audio API and browser SpeechRecognition (where supported). It does not upload audio or claim AI speech evaluation; fluency and relevance scores are deterministic rule-based estimates from the recognised transcript.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const topics = [
+        "Why pineapple on pizza is a masterclass in corporate casing strategy",
+        "How to explain LinkedIn personal branding to your traditional grandmother",
+        "Should standard university degrees be replaced by startup casing chapter matches?",
+        "Why making friends at a wellness lounge beats transactional professional networking",
+        "How impromptu public speaking conquered my stage fear in less than 3 days",
+        "The operations strategy behind running a viral virtual Gen-Z community hub",
+        "Why soft skills and emotional wellness are the ultimate modern hard skills",
+        "If you had to launch a startup with the peer sitting next to you, what would you co-create?",
+        "How modern theatre and script-reading help builders overcome speaking anxiety",
+        "Is social media making people more connected or more lonely?",
+        "Does failure teach us more than success?",
+        "What makes someone a good leader?"
+      ];
+
+      const topicKnowledge = {
+        pizza: ["customer", "market", "product", "taste", "polarizing", "risk", "brand", "consumer", "strategy", "marketing", "positioning"],
+        grandmother: ["explain", "family", "social", "profile", "career", "job", "reputation", "network", "trust", "digital", "online"],
+        university: ["practical", "skills", "real", "job", "career", "learning", "theory", "industry", "degree", "college", "portfolio", "projects"],
+        wellness: ["authentic", "people", "mental", "support", "friend", "community", "safe", "stress", "empathy", "wellbeing"],
+        "stage fear": ["audience", "voice", "nervous", "anxiety", "confidence", "fluent", "practice", "overcome", "courage", "stage"],
+        viral: ["growth", "members", "engagement", "content", "reach", "community", "events", "student", "campus"],
+        "soft skills": ["empathy", "communication", "listening", "leadership", "teamwork", "career", "adaptability", "persuasion"],
+        "co-create": ["founder", "problem", "solution", "product", "market", "customer", "build", "revenue", "team", "mvp", "startup"],
+        theatre: ["acting", "voice", "projection", "stage", "presence", "expression", "script", "storytelling", "confidence"],
+        "social media": ["connection", "authentic", "screen", "community", "real", "friends", "attention", "compare", "loneliness", "online"],
+        failure: ["learn", "mistake", "resilience", "growth", "feedback", "adapt", "success", "lesson", "try", "improve"],
+        "good leader": ["listen", "empathy", "vision", "team", "trust", "responsibility", "inspire", "example", "clarity", "accountable"]
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      let rec = null, stream = null, ctx = null, analyser = null, rafId = null, timerId = null;
+      let running = false, remaining = 30, elapsed = 0, finalText = "", currentTopic = "";
+      let activeAudioFrames = 0, maxRms = 0;
+      let lastSessionSummary = null;
+
+      function pickTopic() {
+        if (running) return;
+        currentTopic = topics[Math.floor(Math.random() * topics.length)];
+        $("topic-text").textContent = currentTopic;
+      }
+
+      function drawIdleWave() {
+        const c = $("waveform-canvas");
+        const g = c.getContext("2d");
+        const w = c.clientWidth || 600, h = c.clientHeight || 96;
+        c.width = w; c.height = h;
+        g.clearRect(0, 0, w, h);
+        g.strokeStyle = "rgba(255,223,0,0.35)";
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(0, h / 2);
+        g.lineTo(w, h / 2);
+        g.stroke();
+      }
+
+      function drawLiveWave() {
+        if (!analyser) return;
+        const c = $("waveform-canvas");
+        const g = c.getContext("2d");
+        const w = c.clientWidth || 600, h = c.clientHeight || 96;
+        c.width = w; c.height = h;
+        const data = new Uint8Array(analyser.fftSize);
+        analyser.getByteTimeDomainData(data);
+        let sumSq = 0;
+        for (let i = 0; i < data.length; i++) {
+          const norm = (data[i] - 128) / 128;
+          sumSq += norm * norm;
+        }
+        const rms = Math.sqrt(sumSq / data.length);
+        if (rms > maxRms) maxRms = rms;
+        if (rms > 0.015) activeAudioFrames++;
+        g.clearRect(0, 0, w, h);
+        g.strokeStyle = "#FFDF00";
+        g.lineWidth = 2.2;
+        g.beginPath();
+        const slice = w / data.length;
+        for (let i = 0; i < data.length; i++) {
+          const y = (data[i] / 128) * (h / 2);
+          if (i === 0) g.moveTo(0, y);
+          else g.lineTo(i * slice, y);
+        }
+        g.stroke();
+        rafId = requestAnimationFrame(drawLiveWave);
+      }
+
+      function stopMedia() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+        if (ctx) { ctx.close().catch(() => {}); ctx = null; }
+        analyser = null;
+        drawIdleWave();
+      }
+
+      function setMicState(text, active) {
+        $("mic-status").textContent = text;
+        $("mic-dot").style.background = active ? "var(--success)" : "var(--muted-dim)";
+        $("mic-dot").style.boxShadow = active ? "0 0 10px var(--success)" : "none";
+      }
+
+      async function startChallenge() {
+        if (running) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          $("booth-msg").textContent = "Microphone access requires HTTPS or localhost.";
+          return;
+        }
+        if (!currentTopic) pickTopic();
+
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            ctx = new AC();
+            const src = ctx.createMediaStreamSource(stream);
+            analyser = ctx.createAnalyser();
+            analyser.fftSize = 256;
+            src.connect(analyser);
+            drawLiveWave();
+          }
+        } catch (_) {
+          $("booth-msg").textContent = "Microphone permission was denied. Please allow microphone access to run the challenge.";
+          return;
+        }
+
+        running = true;
+        remaining = 30;
+        elapsed = 0;
+        finalText = "";
+        activeAudioFrames = 0;
+        maxRms = 0;
+        $("scorecard").classList.add("hidden");
+        $("btn-start").disabled = true;
+        $("btn-stop").disabled = false;
+        $("btn-new-topic").disabled = true;
+        $("timer-val").textContent = "30s";
+        $("progress-fill").style.width = "0%";
+        $("words-val").textContent = "0";
+        $("transcript-box").textContent = "Listening... Speak clearly on your topic.";
+        setMicState("MICROPHONE LIVE", true);
+
+        if (SR) {
+          rec = new SR();
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.lang = "en-IN";
+          rec.onresult = (e) => {
+            let interim = "";
+            for (let i = e.resultIndex; i < e.results.length; i++) {
+              if (e.results[i].isFinal) finalText += e.results[i][0].transcript + " ";
+              else interim += e.results[i][0].transcript;
+            }
+            const combined = (finalText + interim).trim();
+            $("transcript-box").textContent = combined || "Listening...";
+            $("words-val").textContent = combined ? String(combined.split(/\s+/).length) : "0";
+          };
+          rec.onerror = (err) => {
+            $("booth-msg").textContent = `Speech recognition notice: ${err.error}. Timer and waveform remain active.`;
+          };
+          rec.onend = () => { if (running) { try { rec.start(); } catch (_) {} } };
+          try { rec.start(); } catch (_) {}
+          $("booth-msg").textContent = "Speak naturally for 30 seconds!";
+        } else {
+          $("booth-msg").textContent = "Your browser does not support Web Speech transcription; recording waveform & timing only (Chrome/Edge recommended for transcription).";
+        }
+
+        timerId = setInterval(() => {
+          remaining--;
+          elapsed++;
+          $("timer-val").textContent = `${remaining}s`;
+          $("progress-fill").style.width = `${((30 - remaining) / 30) * 100}%`;
+          if (remaining <= 0) finishChallenge();
+        }, 1000);
+      }
+
+      function finishChallenge() {
+        if (!running) return;
+        running = false;
+        clearInterval(timerId);
+        if (rec) { rec.onend = null; try { rec.stop(); } catch (_) {} rec = null; }
+        stopMedia();
+        $("btn-start").disabled = false;
+        $("btn-stop").disabled = true;
+        $("btn-new-topic").disabled = false;
+        setMicState("CHALLENGE COMPLETED", false);
+
+        const text = finalText.trim();
+        const words = text.match(/\b[\w']+\b/g) || [];
+        const wordCount = words.length;
+        const dur = Math.max(elapsed, 1);
+        const wpm = Math.round((wordCount / dur) * 60);
+        const fillers = (text.toLowerCase().match(/\b(um|uh|uhm|er|erm|like|you know|actually|basically|literally|sort of|kind of|i mean)\b/g) || []);
+        const fillerCount = fillers.length;
+
+        const stop = new Set(["the","a","an","is","are","was","were","and","or","but","to","of","in","on","for","with","it","this","that","you","i","we","they","my","your","our","be","as","at","by","from","have","has","do","does","can","could","should","would","will","what","how","why","if"]);
+        const promptCoreWords = new Set((currentTopic.toLowerCase().match(/\b[a-z]{3,}\b/g) || []).filter((w) => !stop.has(w)));
+        const topicTerms = Array.from(promptCoreWords);
+        for (const [k, terms] of Object.entries(topicKnowledge)) {
+          if (currentTopic.toLowerCase().includes(k)) topicTerms.push(...terms);
+        }
+        const uniqueTopic = Array.from(new Set(topicTerms));
+        const spokenCore = (text.toLowerCase().match(/\b[a-z]{3,}\b/g) || []).filter((w) => !stop.has(w));
+        const speechSet = new Set(spokenCore);
+        const originalWords = spokenCore.filter((w) => !promptCoreWords.has(w));
+        const isParroting = wordCount >= 4 && originalWords.length <= Math.max(2, Math.floor(spokenCore.length * 0.25));
+        const matched = uniqueTopic.filter((t) => speechSet.has(t)).length;
+        const relevance = wordCount === 0 || uniqueTopic.length === 0 ? 0 : Math.min(100, Math.round((matched / Math.min(uniqueTopic.length, 6)) * 100));
+
+        let fluency = 0;
+        if (wordCount >= 5 && !isParroting) {
+          fluency = 75 + (wpm >= 115 && wpm <= 155 ? 18 : wpm >= 95 && wpm <= 175 ? 8 : -12) + (wordCount >= 30 ? 7 : 0) - fillerCount * 5;
+          fluency = Math.max(20, Math.min(98, fluency));
+        } else if (isParroting) {
+          fluency = 20;
+        }
+
+        $("wpm-val").textContent = wordCount ? String(wpm) : "0";
+        $("fillers-val").textContent = String(fillerCount);
+        $("score-fluency").textContent = wordCount ? `${fluency}%` : "0%";
+        $("score-relevance").textContent = wordCount ? `${isParroting ? Math.min(relevance, 20) : relevance}%` : "0%";
+        $("score-pace").textContent = `${wpm} WPM`;
+        $("score-filler").textContent = String(fillerCount);
+
+        let fb = "";
+        if (maxRms < 0.012 && activeAudioFrames < 4 && wordCount === 0) {
+          fb = "Acoustic silence detected: very low microphone energy was captured. Check that your microphone is unmuted and selected in browser permissions.";
+        } else if (wordCount === 0) {
+          fb = `Voice signal was detected (${activeAudioFrames} active frames), but no speech transcript was captured. Use Chrome or Edge with Web Speech API enabled for live transcription.`;
+        } else if (isParroting) {
+          fb = `You spoke <strong>${wordCount} words</strong>, but most words repeated the topic prompt verbatim. Try sharing original examples, reasons, or a personal perspective beyond the prompt wording.`;
+        } else {
+          fb = `You spoke <strong>${wordCount} words</strong> in ${dur} seconds (${wpm} WPM) with <strong>${fillerCount}</strong> detected filler word(s). `;
+          if (wpm < 95) fb += "Your pace was deliberate; try keeping a steadier conversational flow. ";
+          else if (wpm > 165) fb += "Your energy is high; slow down slightly toward 120–150 WPM for clarity. ";
+          else fb += "Your pace sits right inside a natural conversational range. ";
+          fb += `Domain keyword coverage estimate: ${relevance}%.`;
+        }
+        $("feedback-detail").innerHTML = fb;
+        $("scorecard").classList.remove("hidden");
+        $("save-practice-note").textContent = "";
+        lastSessionSummary = { topic: currentTopic, words: wordCount, wpm, fillers: fillerCount, fluency, relevance, date: new Date().toISOString() };
+        window.interactupAudio.playSuccess();
+      }
+
+      $("btn-new-topic").addEventListener("click", pickTopic);
+      $("btn-start").addEventListener("click", startChallenge);
+      $("btn-stop").addEventListener("click", finishChallenge);
+      $("btn-retry").addEventListener("click", () => {
+        $("scorecard").classList.add("hidden");
+        $("timer-val").textContent = "30s";
+        $("progress-fill").style.width = "0%";
+        $("transcript-box").textContent = "Listening for your speech... Start your challenge to begin.";
+        pickTopic();
+      });
+      $("btn-share-wa").addEventListener("click", () => {
+        const s = lastSessionSummary || {};
+        const txt = `I completed the InteractUp 30-Second Speaker Booth challenge! Topic: "${s.topic || currentTopic}" | Pace: ${s.wpm || 0} WPM | Fluency estimate: ${s.fluency || 0}%`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
+      });
+      $("btn-save-practice").addEventListener("click", async () => {
+        if (!lastSessionSummary) return;
+        const logs = JSON.parse(localStorage.getItem("interactup_self_practice_logs") || "[]");
+        logs.unshift({ type: "Speaker Booth (Self-Practice)", title: lastSessionSummary.topic, metric: `${lastSessionSummary.wpm} WPM · ${lastSessionSummary.words} words`, date: lastSessionSummary.date, verified: false });
+        localStorage.setItem("interactup_self_practice_logs", JSON.stringify(logs.slice(0, 30)));
+        let msg = "Saved to your local browser Self-Practice Log (visible in Member Portal -> Skill Progress Tracker).";
+        if (window.interactupApi && window.interactupApi.getToken()) {
+          try {
+            await window.interactupApi.request("/api/member/progress", {
+              method: "POST",
+              body: {
+                category: "Public Speaking Practice",
+                title: `Speaker Booth: "${lastSessionSummary.topic}" (${lastSessionSummary.wpm} WPM, ${lastSessionSummary.words} words)`
+              }
+            });
+            msg = "Saved locally and synced to your Member Portal Skill Progress Tracker (marked Self-Reported).";
+          } catch (_) {
+            msg += " Backend sync skipped (server offline or unavailable).";
+          }
+        }
+        $("save-practice-note").textContent = msg;
+      });
+
+      drawIdleWave();
+      pickTopic();
+    });
+  </script>
+</body>
+</html>
